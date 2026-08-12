@@ -1,0 +1,23 @@
+{
+  "bot_token": "PASTE_NEW_BOT_TOKEN_HERE",
+  "admin_id": "8660373585",
+  "title": "💎 ASHOK HACK 💎",
+  "upi": "yourupi@upi",
+  "support": "@your_support",
+  "update": "🟢 Latest update available.",
+  "reseller": "👑 Contact support for reseller upgrade.",
+  "products": [
+    {
+      "name": "📘 Product 1",
+      "price": "49"
+    },
+    {
+      "name": "📗 Product 2",
+      "price": "99"
+    },
+    {
+      "name": "📙 Product 3",
+      "price": "149"
+    }
+  ]
+}
