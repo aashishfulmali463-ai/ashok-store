@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ASHOK STORE</title>
+  <meta name="description" content="ASHOK STORE - Premium digital store">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="topbar">
+    <a class="logo" href="#">ASHOK<span>STORE</span></a>
+    <a class="telegram mini" id="telegramTop" target="_blank" rel="noopener">Telegram</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">⚡ PREMIUM DIGITAL STORE</div>
+      <h1>ASHOK <span>STORE</span></h1>
+      <p>Fast delivery • Secure payment • Telegram support</p>
+      <a class="btn primary" href="#products">🛍️ Shop Now</a>
+    </section>
+
+    <section id="products" class="section">
+      <div class="section-title">
+        <div>
+          <small>OUR COLLECTION</small>
+          <h2>Products</h2>
+        </div>
+        <div class="cart-pill">🛒 <span id="cartCount">0</span></div>
+      </div>
+      <div id="productGrid" class="grid"></div>
+    </section>
+
+    <section class="section payment">
+      <div class="card">
+        <small>PAYMENT</small>
+        <h2>Pay & Send Order</h2>
+        <p class="muted">UPI QR scan करके payment करें, फिर नीचे order details भेजें.</p>
+        <img id="qrImage" class="qr" alt="Payment QR">
+        <div class="upi" id="upiText">UPI ID: loading...</div>
+        <button class="btn secondary" id="copyUpi">📋 Copy UPI ID</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card order-card">
+        <small>ORDER FORM</small>
+        <h2>अपना Order भेजें</h2>
+        <form id="orderForm">
+          <label>नाम<input id="name" required placeholder="आपका नाम"></label>
+          <label>Telegram Username<input id="username" required placeholder="@username"></label>
+          <label>Product<select id="product" required></select></label>
+          <label>Payment UTR / Transaction ID<input id="utr" required placeholder="Payment के बाद UTR डालें"></label>
+          <label>Extra Note<textarea id="note" rows="3" placeholder="कोई जरूरी जानकारी..."></textarea></label>
+          <button class="btn primary" type="submit">📲 Telegram पर Order भेजें</button>
+        </form>
+        <p class="tiny">नोट: यह static website है। Payment अपने आप verify नहीं करता; UTR को admin manually verify कर सकता है.</p>
+      </div>
+    </section>
+
+    <section class="section support">
+      <div class="card support-card">
+        <h2>Need Help?</h2>
+        <p class="muted">Order या payment में problem हो तो Telegram support पर message करें.</p>
+        <a class="btn primary" id="telegramSupport" target="_blank" rel="noopener">💬 Contact Support</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> ASHOK STORE • All Rights Reserved</footer>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
