@@ -6,6 +6,8 @@ document.querySelector(".logo").innerHTML = cfg.storeName.replace(" ", "<span>")
 const tg = `https://t.me/${cfg.telegramUsername.replace("@","")}`;
 document.querySelector("#telegramTop").href = tg;
 document.querySelector("#telegramSupport").href = tg;
+const feedback = document.querySelector("#feedbackLink");
+if (feedback) feedback.href = `${tg}?text=${encodeURIComponent("Hello, I want to send feedback about ASHOK HACK.")}`;
 
 document.querySelector("#upiText").textContent = `UPI ID: ${cfg.upiId}`;
 document.querySelector("#qrImage").src = cfg.qrImage;
@@ -55,7 +57,7 @@ document.querySelector("#orderForm").addEventListener("submit", e => {
   e.preventDefault();
   const p = cfg.products.find(x => x.id === select.value);
   const text =
-`🛍️ ASHOK STORE ORDER
+`🛍️ ASHOK HACK ORDER
 
 👤 Name: ${document.querySelector("#name").value}
 📱 Telegram: ${document.querySelector("#username").value}

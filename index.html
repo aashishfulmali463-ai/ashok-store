@@ -1,76 +1,1007 @@
 <!doctype html>
 <html lang="hi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ASHOK STORE</title>
-  <meta name="description" content="ASHOK STORE - Premium digital store">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ASHOK HACK — Premium Digital Store</title>
+    <meta name="description" content="ASHOK HACK - Premium digital store with fast delivery, secure payment & Telegram support.">
+    <meta property="og:title" content="ASHOK HACK">
+    <meta property="og:description" content="Premium digital products with instant delivery.">
+    
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: #0a0a12;
+            color: #f0f0f5;
+            padding: 16px 16px 80px;
+            min-height: 100vh;
+            position: relative;
+        }
+        .bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 20% 50%, #1a1040, #0a0a12 70%);
+            z-index: -1;
+        }
+
+        /* ===== TOPBAR ===== */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0 20px;
+            max-width: 800px;
+            margin: auto;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            text-decoration: none;
+            color: #fff;
+        }
+        .logo span {
+            color: #7c3aed;
+        }
+        .telegram {
+            background: #1a1a2e;
+            border: 1px solid #2a2a45;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .telegram:hover {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            padding: 40px 20px 30px;
+            max-width: 800px;
+            margin: auto;
+        }
+        .badge {
+            display: inline-block;
+            background: #1a1a2e;
+            color: #a78bfa;
+            border: 1px solid #2a2a45;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+        }
+        .hero h1 {
+            font-size: clamp(40px, 10vw, 64px);
+            font-weight: 900;
+            margin: 16px 0 8px;
+        }
+        .hero h1 span {
+            color: #7c3aed;
+        }
+        .hero p {
+            color: #9ca3af;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn.primary {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: #fff;
+        }
+        .btn.primary:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 30px rgba(124, 58, 237, 0.35);
+        }
+        .btn.secondary {
+            background: #1a1a2e;
+            color: #fff;
+            border: 1px solid #2a2a45;
+        }
+        .btn.secondary:hover {
+            background: #2a2a45;
+        }
+
+        /* ===== SECTION ===== */
+        .section {
+            max-width: 800px;
+            margin: 30px auto;
+        }
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .section-title small {
+            color: #7c3aed;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        .section-title h2 {
+            font-size: 28px;
+        }
+        .cart-pill {
+            background: #1a1a2e;
+            border: 1px solid #2a2a45;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        /* ===== PRODUCT GRID ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .product-card {
+            background: #11111e;
+            border: 1px solid #1e1e32;
+            border-radius: 20px;
+            padding: 20px 18px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .product-card:hover {
+            border-color: #7c3aed;
+            transform: translateY(-3px);
+        }
+        .product-card h3 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+        .product-card .price {
+            color: #7c3aed;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 8px 0;
+        }
+        .product-card .stock {
+            color: #6b7280;
+            font-size: 13px;
+        }
+        .product-card .btn {
+            width: 100%;
+            margin-top: 12px;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        /* ===== FEATURE PANEL ===== */
+        .panel-showcase {
+            background: #11111e;
+            border: 1px solid #1e1e32;
+            border-radius: 24px;
+            padding: 28px 22px;
+            text-align: center;
+        }
+        .panel-heading small {
+            color: #7c3aed;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        .panel-heading h2 {
+            font-size: 28px;
+            margin: 4px 0;
+        }
+        .muted {
+            color: #6b7280;
+            font-size: 14px;
+        }
+        .feature-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 18px 0;
+        }
+        .feature-btn {
+            background: #1a1a2e;
+            border: 1px solid #2a2a45;
+            border-radius: 14px;
+            padding: 14px 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: default;
+        }
+        .feature-btn:hover {
+            border-color: #7c3aed;
+            background: #1e1e36;
+        }
+        .feature-btn span {
+            color: #a78bfa;
+        }
+        .trust-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 16px 0;
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+        .trust-row b {
+            color: #fff;
+        }
+        .panel-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .panel-action {
+            display: inline-block;
+            background: #1a1a2e;
+            border: 1px solid #2a2a45;
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .panel-action:hover {
+            border-color: #7c3aed;
+            background: #1e1e36;
+        }
+        .panel-action.update {
+            color: #34d399;
+        }
+        .panel-action.feedback {
+            color: #60a5fa;
+        }
+
+        /* ===== PLANS ===== */
+        .plan-section {
+            background: #11111e;
+            border: 1px solid #1e1e32;
+            border-radius: 24px;
+            padding: 28px 22px;
+            text-align: center;
+        }
+        .plan-card {
+            text-align: left;
+            max-width: 360px;
+            margin: auto;
+        }
+        .plan-option {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid #1a1a2e;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 10px;
+        }
+        .plan-option:hover {
+            background: #1a1a2e;
+        }
+        .plan-option.selected {
+            background: #1a1a2e;
+            border-color: #7c3aed;
+        }
+        .plan-option .radio {
+            color: #6b7280;
+        }
+        .plan-option.selected .radio {
+            color: #7c3aed;
+        }
+        .purchase-demo {
+            display: inline-block;
+            margin-top: 16px;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: #fff;
+            padding: 14px 40px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+        .purchase-demo:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 30px rgba(124, 58, 237, 0.3);
+        }
+
+        /* ===== PAYMENT ===== */
+        .payment .card {
+            background: #11111e;
+            border: 1px solid #1e1e32;
+            border-radius: 24px;
+            padding: 28px 22px;
+            text-align: center;
+        }
+        .payment .card small {
+            color: #7c3aed;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        .payment .card h2 {
+            font-size: 26px;
+            margin: 4px 0 6px;
+        }
+        .qr {
+            display: block;
+            width: min(100%, 240px);
+            margin: 14px auto;
+            border-radius: 16px;
+            background: #fff;
+            padding: 12px;
+            border: 1px solid #2a2a45;
+        }
+        .upi {
+            font-size: 20px;
+            font-weight: 700;
+            color: #a78bfa;
+            margin: 8px 0 14px;
+            background: #0a0a12;
+            padding: 10px;
+            border-radius: 12px;
+            display: inline-block;
+            border: 1px solid #1e1e32;
+        }
+        .order-card {
+            background: #11111e;
+            border: 1px solid #1e1e32;
+            border-radius: 24px;
+            padding: 28px 22px;
+        }
+        .order-card small {
+            color: #7c3aed;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        .order-card h2 {
+            font-size: 26px;
+            margin: 4px 0 16px;
+        }
+        .order-card label {
+            display: block;
+            margin-bottom: 14px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #9ca3af;
+        }
+        .order-card input,
+        .order-card select,
+        .order-card textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #1e1e32;
+            background: #0a0a12;
+            color: #fff;
+            font-size: 15px;
+            margin-top: 4px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .order-card input:focus,
+        .order-card select:focus,
+        .order-card textarea:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+        }
+        .order-card textarea {
+            resize: vertical;
+            font-family: inherit;
+        }
+        .order-card .btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 17px;
+        }
+        .tiny {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+
+        /* ===== SUPPORT ===== */
+        .support-card {
+            background: #11111e;
+            border: 1px solid #1e1e32;
+            border-radius: 24px;
+            padding: 28px 22px;
+            text-align: center;
+        }
+        .support-card h2 {
+            font-size: 26px;
+        }
+        .support-card .btn {
+            margin-top: 14px;
+        }
+
+        /* ===== BOTTOM NAV ===== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #0a0a12;
+            border-top: 1px solid #1a1a2e;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 14px;
+            z-index: 100;
+        }
+        .bottom-nav a {
+            text-decoration: none;
+            color: #6b7280;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+        .bottom-nav a small {
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .bottom-nav a.active {
+            color: #7c3aed;
+        }
+        .bottom-nav a:hover {
+            color: #a78bfa;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            color: #4b5563;
+            font-size: 13px;
+            padding: 20px 0 10px;
+            max-width: 800px;
+            margin: auto;
+            border-top: 1px solid #11111e;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px 10px 80px;
+            }
+            .topbar {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hero p {
+                font-size: 15px;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .feature-panel {
+                grid-template-columns: 1fr 1fr;
+            }
+            .panel-showcase,
+            .plan-section,
+            .payment .card,
+            .order-card,
+            .support-card {
+                padding: 18px 14px;
+            }
+            .bottom-nav a {
+                font-size: 16px;
+            }
+            .bottom-nav a small {
+                font-size: 9px;
+            }
+            .upi {
+                font-size: 16px;
+                padding: 8px 12px;
+            }
+            .qr {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+        @media (max-width: 380px) {
+            .feature-panel {
+                grid-template-columns: 1fr;
+            }
+            .trust-row {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    
+        /* ===== PAYMENT APP OPTIONS ===== */
+        .payment-apps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 18px 0 14px;
+        }
+        .app-btn {
+            border: 1px solid #2a2a45;
+            background: #0a0a12;
+            color: #fff;
+            border-radius: 14px;
+            padding: 12px 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 62px;
+            text-align: left;
+        }
+        .app-btn:hover { border-color: #7c3aed; transform: translateY(-1px); }
+        .app-btn .app-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a1a2e;
+            font-weight: 900;
+            font-size: 17px;
+        }
+        .app-btn b { display:block; font-size:13px; }
+        .app-btn small { display:block; color:#6b7280; font-size:10px; margin-top:2px; }
+        .selected-product {
+            background:#0a0a12;
+            border:1px solid #1e1e32;
+            border-radius:12px;
+            padding:10px 12px;
+            color:#a78bfa;
+            font-size:13px;
+            font-weight:700;
+        }
+        .or-divider {
+            display:flex;
+            align-items:center;
+            gap:10px;
+            margin:16px 0 4px;
+            color:#6b7280;
+            font-size:11px;
+            letter-spacing:1px;
+        }
+        .or-divider::before,.or-divider::after {
+            content:"";
+            height:1px;
+            background:#1e1e32;
+            flex:1;
+        }
+        .payment-actions {
+            display:flex;
+            gap:10px;
+            justify-content:center;
+            flex-wrap:wrap;
+        }
+        .return-banner {
+            margin-top:14px;
+            padding:12px;
+            border-radius:12px;
+            background:#064e3b;
+            color:#6ee7b7;
+            border:1px solid #10b981;
+            font-weight:700;
+            font-size:13px;
+        }
+        @media (max-width: 560px) {
+            .payment-apps { grid-template-columns: 1fr; }
+            .app-btn { justify-content:flex-start; padding:12px 16px; }
+        }
+
+    
+        .plan-preview {
+            display: flex !important;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px 14px;
+            line-height: 1.35;
+            font-size: clamp(20px, 4vw, 32px);
+        }
+        .plan-preview-item {
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+</style>
 </head>
 <body>
-  <div class="bg"></div>
-  <header class="topbar">
-    <a class="logo" href="#">ASHOK<span>STORE</span></a>
-    <a class="telegram mini" id="telegramTop" target="_blank" rel="noopener">Telegram</a>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="badge">⚡ PREMIUM DIGITAL STORE</div>
-      <h1>ASHOK <span>STORE</span></h1>
-      <p>Fast delivery • Secure payment • Telegram support</p>
-      <a class="btn primary" href="#products">🛍️ Shop Now</a>
-    </section>
+    <div class="bg"></div>
 
-    <section id="products" class="section">
-      <div class="section-title">
-        <div>
-          <small>OUR COLLECTION</small>
-          <h2>Products</h2>
-        </div>
-        <div class="cart-pill">🛒 <span id="cartCount">0</span></div>
-      </div>
-      <div id="productGrid" class="grid"></div>
-    </section>
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+        <a class="logo" href="#">ASHOK <span>HACK</span></a>
+        <a class="telegram" id="telegramTop" href="https://t.me/ASHOKPAINL018" target="_blank" rel="noopener">💬 Telegram</a>
+    </header>
 
-    <section class="section payment">
-      <div class="card">
-        <small>PAYMENT</small>
-        <h2>Pay & Send Order</h2>
-        <p class="muted">UPI QR scan करके payment करें, फिर नीचे order details भेजें.</p>
-        <img id="qrImage" class="qr" alt="Payment QR">
-        <div class="upi" id="upiText">UPI ID: loading...</div>
-        <button class="btn secondary" id="copyUpi">📋 Copy UPI ID</button>
-      </div>
-    </section>
+    <!-- ===== HERO ===== -->
+    <main>
+        <section class="hero">
+            <div class="badge">⚡ PREMIUM DIGITAL STORE</div>
+            <h1>ASHOK <span>HACK</span></h1>
+            <p>Fast delivery • Secure payment • Telegram support</p>
+            <a class="btn primary" href="#products">🛍️ Shop Now</a>
+        </section>
 
-    <section class="section">
-      <div class="card order-card">
-        <small>ORDER FORM</small>
-        <h2>अपना Order भेजें</h2>
-        <form id="orderForm">
-          <label>नाम<input id="name" required placeholder="आपका नाम"></label>
-          <label>Telegram Username<input id="username" required placeholder="@username"></label>
-          <label>Product<select id="product" required></select></label>
-          <label>Payment UTR / Transaction ID<input id="utr" required placeholder="Payment के बाद UTR डालें"></label>
-          <label>Extra Note<textarea id="note" rows="3" placeholder="कोई जरूरी जानकारी..."></textarea></label>
-          <button class="btn primary" type="submit">📲 Telegram पर Order भेजें</button>
-        </form>
-        <p class="tiny">नोट: यह static website है। Payment अपने आप verify नहीं करता; UTR को admin manually verify कर सकता है.</p>
-      </div>
-    </section>
+        <!-- ===== PRODUCTS ===== -->
+        <section id="products" class="section">
+            <div class="section-title">
+                <div>
+                    <small>OUR COLLECTION</small>
+                    <h2>Products</h2>
+                </div>
+                <div class="cart-pill">🛒 <span id="cartCount">0</span></div>
+            </div>
+            <div id="productGrid" class="grid">
+                <!-- Products will be inserted by JS -->
+            </div>
+        </section>
 
-    <section class="section support">
-      <div class="card support-card">
-        <h2>Need Help?</h2>
-        <p class="muted">Order या payment में problem हो तो Telegram support पर message करें.</p>
-        <a class="btn primary" id="telegramSupport" target="_blank" rel="noopener">💬 Contact Support</a>
-      </div>
-    </section>
-  </main>
+        <!-- ===== FEATURE PANEL ===== -->
+        <section class="section panel-showcase" id="panels">
+            <div class="panel-heading">
+                <small>FEATURE PANEL</small>
+                <h2>BALA MOD</h2>
+                <p class="muted">⚡ Premium mod features for your game</p>
+            </div>
+            <div class="feature-panel">
+                <div class="feature-btn">⚡ ☠️ <span>MAIN ID SAFE</span> ☠️</div>
+                <div class="feature-btn">⚡ ☠️ <span>LOCATION SPOOF</span> ☠️</div>
+                <div class="feature-btn">⚡ ☠️ <span>BODY HEADSHOT</span> ☠️</div>
+                <div class="feature-btn">⚡ ☠️ <span>FAST REVIVE</span> ☠️</div>
+            </div>
+            <div class="trust-row">
+                <div>🛡️ <b>Safe Payments</b></div>
+                <div>✓ <b>Verified Seller</b></div>
+            </div>
+            <div class="panel-actions">
+                <a class="panel-action update" href="#products">⇩ <b>UPDATE</b></a>
+                <a class="panel-action feedback" id="feedbackLink" href="https://t.me/ASHOKPAINL018" target="_blank" rel="noopener">▢ <b>FEEDBACK</b></a>
+            </div>
+        </section>
 
-  <footer>© <span id="year"></span> ASHOK STORE • All Rights Reserved</footer>
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+        <!-- ===== PLANS ===== -->
+        <section class="section plan-section" id="plans">
+            <div class="panel-heading">
+                <small>CHOOSE YOUR PLAN</small>
+                <h2 id="planProductName">Select a product</h2>
+                <p class="muted">Choose your validity plan below to proceed.</p>
+            </div>
+            <div class="plan-card" id="dynamicPlanCard"></div>
+            <button class="purchase-demo" type="button" onclick="purchaseSelectedPlan()">🛒 PURCHASE KEY</button>
+        </section>
+
+        <!-- ===== PAYMENT ===== -->
+        <section class="section payment" id="payment">
+            <div class="card">
+                <small>SECURE UPI PAYMENT</small>
+                <h2>Pay ₹<span id="paymentAmount">99</span></h2>
+                <p class="muted">PhonePe, Paytm या Google Pay चुनें। App न खुले तो QR scan करें.</p>
+
+                <div class="selected-product" id="selectedProduct">Selected product: Premium Mod 1</div>
+
+                <div class="payment-apps">
+                    <button class="app-btn phonepe" type="button" onclick="payWithApp('phonepe')">
+                        <span class="app-icon">P</span>
+                        <span><b>PhonePe</b><small>Pay in PhonePe</small></span>
+                    </button>
+                    <button class="app-btn paytm" type="button" onclick="payWithApp('paytm')">
+                        <span class="app-icon">₹</span>
+                        <span><b>Paytm</b><small>Pay in Paytm</small></span>
+                    </button>
+                    <button class="app-btn gpay" type="button" onclick="payWithApp('gpay')">
+                        <span class="app-icon">G</span>
+                        <span><b>Google Pay</b><small>Pay in GPay</small></span>
+                    </button>
+                </div>
+
+                <div class="or-divider"><span>OR SCAN QR</span></div>
+
+                <img id="qrImage" class="qr" src="assets/payment-qr.png" alt="UPI Payment QR">
+                <div class="upi" id="upiText">📱 UPI ID: nirmala.38@superyes</div>
+
+                <div class="payment-actions">
+                    <button class="btn outline" type="button" onclick="copyUPI()">📋 Copy UPI ID</button>
+                    <button class="btn primary" type="button" onclick="openGenericUPI()">🔗 Open UPI App</button>
+                </div>
+
+                <div id="returnBanner" class="return-banner" style="display:none;">
+                    ✅ Payment app se wapas aa gaye? Website par continue karein.
+                </div>
+
+                <p class="tiny">
+                    Payment complete hone ke baad isi website par wapas aakar UTR / Transaction ID submit karein.
+                    Static website payment ko automatically verify nahi karti.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== ORDER FORM ===== -->
+        <section class="section">
+            <div class="card order-card">
+                <small>ORDER FORM</small>
+                <h2>अपना Order भेजें</h2>
+                <form id="orderForm" onsubmit="sendOrder(event)">
+                    <label>नाम
+                        <input id="name" required placeholder="आपका नाम">
+                    </label>
+                    <label>Telegram Username
+                        <input id="username" required placeholder="@username">
+                    </label>
+                    <label>Product
+                        <select id="product" required>
+                            <option value="">Select product...</option>
+                            <option value="☠️ DRIP CLIENT">☠️ DRIP CLIENT — from ₹70</option>
+                            <option value="📱 DRIP PROXY APK">📱 DRIP PROXY APK — from ₹70</option>
+                            <option value="🎯 BR MODE FF ROOT">🎯 BR MODE FF ROOT — from ₹80</option>
+                            <option value="🔥 HG CHEAT APKMOD">🔥 HG CHEAT APKMOD — from ₹75</option>
+                            <option value="⚡ PRIME HOOK APKMOD">⚡ PRIME HOOK APKMOD — from ₹80</option>
+                            <option value="⚙️ RAPID CORE ROOT">⚙️ RAPID CORE ROOT — from ₹85</option>
+                            <option value="🔇 SILENT CHEAT NON ROOT">🔇 SILENT CHEAT NON ROOT — from ₹90</option>
+                            <option value="🔇 SILENT CHEAT ROOT">🔇 SILENT CHEAT ROOT — from ₹90</option>
+                        </select>
+                    </label>
+                    <label>Payment UTR / Transaction ID
+                        <input id="utr" required placeholder="Payment के बाद UTR डालें">
+                    </label>
+                    <label>Extra Note
+                        <textarea id="note" rows="3" placeholder="कोई जरूरी जानकारी..."></textarea>
+                    </label>
+                    <button class="btn primary" type="submit">📲 Telegram पर Order भेजें</button>
+                </form>
+                <p class="tiny">⚠️ नोट: यह static website है। Payment अपने आप verify नहीं करता; UTR को admin manually verify कर सकता है।</p>
+                <div id="orderConfirm" style="display:none; background:#064e3b; color:#6ee7b7; padding:14px; border-radius:14px; margin-top:14px; border:1px solid #10b981; text-align:center; font-weight:600;">
+                    ✅ Order sent successfully! We'll confirm within 5 minutes on Telegram.
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SUPPORT ===== -->
+        <section class="section support" id="support">
+            <div class="card support-card">
+                <h2>Need Help?</h2>
+                <p class="muted">Order या payment में problem हो तो Telegram support पर message करें.</p>
+                <a class="btn primary" id="telegramSupport" href="https://t.me/ASHOKPAINL018" target="_blank" rel="noopener">💬 Contact Support</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <nav class="bottom-nav" aria-label="Quick navigation">
+        <a href="#" class="active"><span>⌂</span><small>HOME</small></a>
+        <a href="#support"><span>◯</span><small>SUPPORT</small></a>
+        <a href="#panels"><span>▦</span><small>PANELS</small></a>
+    </nav>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>© <span id="year"></span> ASHOK HACK • All Rights Reserved</footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== YEAR =====
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ===== PRODUCTS =====
+        const products = [
+            { name: "☠️ DRIP CLIENT", price: 70, stock: 24 },
+            { name: "📱 DRIP PROXY APK", price: 70, stock: 24 },
+            { name: "🎯 BR MODE FF ROOT", price: 80, stock: 20 },
+            { name: "🔥 HG CHEAT APKMOD", price: 75, stock: 20 },
+            { name: "⚡ PRIME HOOK APKMOD", price: 80, stock: 20 },
+            { name: "⚙️ RAPID CORE ROOT", price: 85, stock: 20 },
+            { name: "🔇 SILENT CHEAT NON ROOT", price: 90, stock: 20 },
+            { name: "🔇 SILENT CHEAT ROOT", price: 90, stock: 20 }
+        ];
+
+        const grid = document.getElementById('productGrid');
+        let cartCount = 0;
+
+
+        const planMultipliers = { "1 Day": 1, "7 Days": 320/85, "15 Days": 600/85, "30 Days": 940/85 };
+
+        function roundTo5(value) {
+            return Math.max(5, Math.round(value / 5) * 5);
+        }
+
+        function getPlans(product) {
+            return Object.entries(planMultipliers).map(([duration, multiplier]) => ({
+                duration,
+                price: roundTo5(product.price * multiplier)
+            }));
+        }
+
+        function showProductPlans(index) {
+            const product = products[index];
+            selectedPayment = { name: product.name, price: product.price, plan: "1 Day" };
+
+            document.getElementById('planProductName').textContent = product.name;
+            const planCard = document.getElementById('dynamicPlanCard');
+            planCard.innerHTML = '';
+
+            getPlans(product).forEach((plan, i) => {
+                const el = document.createElement('div');
+                el.className = 'plan-option' + (i === 0 ? ' selected' : '');
+                el.innerHTML = `
+                    <span>🔗 ${plan.duration} — ₹${plan.price}</span>
+                    <span class="radio">${i === 0 ? '◉' : '○'}</span>
+                `;
+                el.addEventListener('click', () => selectPlan(el, product, plan));
+                planCard.appendChild(el);
+            });
+
+            const orderSelect = document.getElementById('product');
+            if (orderSelect) orderSelect.value = product.name;
+
+            updatePayment(product.name, product.price, "1 Day");
+            document.getElementById('plans').scrollIntoView({behavior:"smooth"});
+        }
+
+        function selectPlan(element, product, plan) {
+            document.querySelectorAll('#dynamicPlanCard .plan-option').forEach(opt => {
+                opt.classList.remove('selected');
+                opt.querySelector('.radio').textContent = '○';
+            });
+            element.classList.add('selected');
+            element.querySelector('.radio').textContent = '◉';
+
+            selectedPayment = { name: product.name, price: plan.price, plan: plan.duration };
+            updatePayment(product.name, plan.price, plan.duration);
+        }
+
+        function updatePayment(name, price, plan) {
+            selectedPayment = { name, price, plan };
+            document.getElementById('paymentAmount').textContent = Number(price).toLocaleString('en-IN');
+            document.getElementById('selectedProduct').textContent =
+                `Selected: ${name} • ${plan} — ₹${Number(price).toLocaleString('en-IN')}`;
+        }
+
+        function purchaseSelectedPlan() {
+            if (!selectedPayment || !selectedPayment.name) return;
+            document.getElementById('payment').scrollIntoView({behavior:"smooth"});
+        }
+
+        products.forEach((p, index) => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+
+            const planPreview = getPlansPreview(p);
+            card.innerHTML = `
+                <h3>${p.name}</h3>
+                <div class="price plan-preview">${planPreview}</div>
+                <div class="stock">Stock: ${p.stock}</div>
+                <button class="btn primary" onclick="addToCart(${index})">🛒 Choose Plan</button>
+            `;
+            grid.appendChild(card);
+        });
+
+        function getPlansPreview(p) {
+            return getPlans(p).map(x =>
+                `<span class="plan-preview-item">${x.duration}: ₹${x.price}</span>`
+            ).join('');
+        }
+
+        let selectedPayment = { name: "", price: 0, plan: "1 Day" };
+
+        function addToCart(index) {
+            cartCount++;
+            document.getElementById('cartCount').textContent = cartCount;
+            showProductPlans(index);
+        }
+
+        function paymentUri() {
+            const pa = 'nirmala.38@superyes';
+            const pn = 'Nirmala';
+            const am = Number(selectedPayment.price || 99).toFixed(2);
+            return `upi://pay?pa=${encodeURIComponent(pa)}&pn=${encodeURIComponent(pn)}&am=${am}&cu=INR`;
+        }
+
+        function payWithApp(app) {
+            const pa = 'nirmala.38@superyes';
+            const pn = 'Nirmala';
+            const am = Number(selectedPayment.price || 99).toFixed(2);
+            const base = `pa=${encodeURIComponent(pa)}&pn=${encodeURIComponent(pn)}&am=${am}&cu=INR`;
+            const links = {
+                phonepe: `phonepe://pay?${base}`,
+                paytm: `paytmmp://pay?${base}`,
+                gpay: `tez://upi/pay?${base}`
+            };
+
+            // Try the selected app. If it is not installed, the QR remains available below.
+            window.location.href = links[app] || paymentUri();
+            setTimeout(() => {
+                document.getElementById('returnBanner').style.display = 'block';
+            }, 1200);
+        }
+
+        function openGenericUPI() {
+            window.location.href = paymentUri();
+            setTimeout(() => {
+                document.getElementById('returnBanner').style.display = 'block';
+            }, 1200);
+        }
+
+        // ===== COPY UPI =====
+        function copyUPI() {
+            const upiText = document.getElementById('upiText').textContent.replace('📱 UPI ID: ', '');
+            navigator.clipboard.writeText(upiText).then(() => {
+                alert('✅ UPI ID copied: ' + upiText);
+            }).catch(() => {
+                alert('📋 UPI ID: ' + upiText);
+            });
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                document.getElementById('returnBanner').style.display = 'block';
+            }
+        });
+
+        // ===== ORDER FORM =====
+        function sendOrder(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const username = document.getElementById('username').value.trim();
+            const product = document.getElementById('product').value;
+            const utr = document.getElementById('utr').value.trim();
+            const note = document.getElementById('note').value.trim();
+
+            if (!name || !username || !product || !utr) {
+                alert('⚠️ Please fill all required fields!');
+                return;
+            }
+
+            const message = `🛍️ *ASHOK HACK ORDER*\n\n` +
+                `👤 Name: ${name}\n` +
+                `📱 Telegram: ${username}\n` +
+                `🎁 Product: ${product}\n` +
+                `🔢 UTR: ${utr}\n` +
+                `📝 Note: ${note || 'N/A'}\n\n` +
+                `✅ Please verify and confirm.`;
+
+            const url = 'https://t.me/ASHOKPAINL018?text=' + encodeURIComponent(message);
+            window.open(url, '_blank');
+
+            document.getElementById('orderConfirm').style.display = 'block';
+
+            // Optional: clear form
+            // document.getElementById('orderForm').reset();
+        }
+    </script>
+
 </body>
 </html>

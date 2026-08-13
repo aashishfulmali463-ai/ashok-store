@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store Admin</title><style>
+body{font-family:system-ui;background:#0b0b12;color:#fff;margin:0;padding:20px}.wrap{max-width:900px;margin:auto}
+.card{background:#151522;border:1px solid #333;border-radius:16px;padding:18px;margin:14px 0}
+input,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #444;background:#0c0c13;color:#fff;box-sizing:border-box}
+button{background:#6d35ee;border:0;font-weight:700}.danger{background:#a83246}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{border-top:1px solid #333;padding:14px 0}.muted{color:#aaa}
+</style></head><body><div class="wrap">
+<div class="card" id="login"><h2>🔐 Store Admin</h2><input id="token" type="password" placeholder="ADMIN_TOKEN">
+<button onclick="start()">LOGIN</button><p id="msg" class="muted"></p></div>
+<div id="app" style="display:none">
+<div class="card"><h2>⚙️ Store Settings</h2><div class="row"><input id="storeName" placeholder="Store name"><input id="profileName" placeholder="Profile name"></div><button onclick="save()">SAVE</button></div>
+<div class="card"><h2>📦 Products</h2><p class="muted">Manage legitimate digital products only.</p><div id="products"></div>
+<h3>Add product</h3><div class="row"><input id="pn" placeholder="Name"><input id="pp" type="number" placeholder="Price"></div><input id="ps" type="number" placeholder="Stock"><button onclick="add()">ADD PRODUCT</button></div>
+<div class="card"><h2>🔑 Keys / Files</h2><div class="row"><input id="kp" placeholder="Product ID"><input id="kv" placeholder="Key"></div><input id="kf" placeholder="Secure file URL"><button onclick="key()">ADD KEY</button></div>
+<div class="card"><h2>📋 Orders</h2><div id="orders"></div></div>
+</div></div>
+<script>
+let token="",data={settings:{},products:[]};
+const api=(path,opts={})=>fetch(path,{...opts,headers:{...(opts.headers||{}),Authorization:"Bearer "+token,"Content-Type":"application/json"}});
+async function start(){token=document.getElementById("token").value;let r=await api("/api/store");if(!r.ok){msg.textContent="Login failed";return}data=await r.json();login.style.display="none";app.style.display="block";render()}
+function render(){storeName.value=data.settings.storeName||"";profileName.value=data.settings.profileName||"";products.innerHTML=data.products.map((p,i)=>`<div class=item><b>${esc(p.name)}</b> — ₹${p.price} — Stock ${p.stock}<br><button onclick="edit(${i})">EDIT</button> <button class=danger onclick="del(${i})">DELETE</button></div>`).join("")}
+async function save(){data.settings={storeName:storeName.value,profileName:profileName.value};await api("/api/store",{method:"POST",body:JSON.stringify({action:"save",settings:data.settings,products:data.products})});alert("Saved")}
+function add(){data.products.push({id:crypto.randomUUID(),name:pn.value,price:Number(pp.value)||0,stock:Number(ps.value)||0});save().then(render)}
+function edit(i){let p=data.products[i];let n=prompt("Name",p.name);if(n===null)return;let pr=prompt("Price",p.price);if(pr===null)return;let s=prompt("Stock",p.stock);if(s===null)return;p.name=n;p.price=Number(pr)||0;p.stock=Number(s)||0;save().then(render)}
+function del(i){if(confirm("Delete product?")){data.products.splice(i,1);save().then(render)}}
+async function key(){await api("/api/store",{method:"POST",body:JSON.stringify({action:"addKey",productId:kp.value,key:kv.value,fileUrl:kf.value})});alert("Key added")}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+</script></body></html>
