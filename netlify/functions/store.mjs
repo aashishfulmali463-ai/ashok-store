@@ -15,9 +15,9 @@ function out(status, body) {
 
 const initial = {
   settings: {
-    storeName: "ASHOK STORE", profileName: "Store Admin", telegramUsername: "",
+    storeName: "ASHOK FF painl Shop", profileName: "Store Admin", telegramUsername: "",
     upiId: "", qrImage: "assets/payment-qr.png",
-    badgeText: "⚡ PREMIUM DIGITAL STORE", heroTitle: "ASHOK STORE",
+    badgeText: "⚡ PREMIUM DIGITAL STORE", heroTitle: "ASHOK FF painl Shop",
     heroSubtitle: "Fast delivery • Secure payment • Telegram support",
     shopButtonText: "🛍️ Shop Now", productsTitle: "Products", productsLabel: "OUR COLLECTION",
     panelTitle: "FEATURE PANEL", panelSubtitle: "Premium features",
@@ -67,19 +67,24 @@ export default async (request) => {
       await store.setJSON("data", data);
     }
 
+    // One-time migration for the older branding used by the previous site.
+    if (/^ASHOK FF painl Shop$/i.test(String(data.settings.storeName||"")) || /ASHOK FF painl Shop/i.test(String(data.settings.storeName||""))) {
+      data.settings.storeName = "ASHOK FF painl Shop";
+      data.settings.heroTitle = "ASHOK FF painl Shop";
+      data.settings.footerText = "All Rights Reserved";
+      await store.setJSON("data", data);
+    }
+
     if (request.method === "GET") {
       const url = new URL(request.url);
       if (url.searchParams.get("admin") === "1") {
         return out(401, { error: "Use the admin POST login." });
       }
-      const publicProducts = data.products.map(({ privateFile, ...p }) => {
-        const plans = Array.isArray(p.plans) && p.plans.length ? p.plans : [{ id: "default", name: "Standard", price: Number(p.price || 0) }];
-        const availablePlans = plans
-          .filter(pl => data.keys.some(k => String(k.productId) === String(p.id) && !k.used && (!k.planId || String(k.planId) === String(pl.id))))
-          .map(pl => String(pl.id));
-        return { ...p, availablePlans };
-      });
-      return out(200, { settings: data.settings, products: publicProducts });
+      const products = data.products.map(({ privateFile, ...p }) => ({
+        ...p,
+        available: data.keys.some(k => String(k.productId)===String(p.id) && !k.used)
+      }));
+      return out(200, { settings: data.settings, products });
     }
 
     if (request.method !== "POST") return out(405, { error: "Method Not Allowed" });

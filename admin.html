@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ASHOK STORE • Full Admin Panel</title>
+<title>ASHOK FF painl Shop • Full Admin Panel</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#090910;color:#f5f5fa;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:16px}
 .wrap{max-width:1150px;margin:auto}.card{background:#151522;border:1px solid #2b2b40;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 8px 30px #0004}
@@ -11,7 +11,7 @@ button{background:#7138ed;border:0;font-weight:700;cursor:pointer}button:hover{f
 h1,h2,h3{margin-top:0}@media(max-width:700px){.grid,.three,.four{grid-template-columns:1fr}}
 </style></head>
 <body><div class="wrap">
-<section class="card" id="login"><h1>🔐 ASHOK STORE ADMIN</h1><p class="muted">Netlify Environment Variable में रखा ADMIN_TOKEN डालें।</p><input id="token" type="password" placeholder="ADMIN_TOKEN"><button onclick="login()">LOGIN</button><div id="loginMsg" class="status"></div></section>
+<section class="card" id="login"><h1>🔐 ASHOK FF painl Shop ADMIN</h1><p class="muted">Netlify Environment Variable में रखा ADMIN_TOKEN डालें।</p><input id="token" type="password" placeholder="ADMIN_TOKEN"><button onclick="login()">LOGIN</button><div id="loginMsg" class="status"></div></section>
 
 <div id="app" class="hide">
 <section class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h1>⚙️ Full Admin Panel</h1><span class="muted">Website का content, payment, products, plans और delivery यहाँ से manage करें।</span></div><button class="gray" style="width:auto" onclick="logout()">LOGOUT</button></div><div id="msg" class="status"></div></section>
@@ -28,9 +28,9 @@ h1,h2,h3{margin-top:0}@media(max-width:700px){.grid,.three,.four{grid-template-c
 
 <section id="payment" class="card hide"><h2>💳 QR & Payment</h2><div class="grid"><input id="upiId" placeholder="UPI ID e.g. name@upi"><input id="telegramUsername" placeholder="Telegram username e.g. ASHOKPAINL018"><input id="qrImage" placeholder="QR image URL or /assets/payment-qr.png"><input id="qrFile" type="file" accept="image/*"><input id="telegramSupport" placeholder="Support Telegram username"></div><p class="muted">QR बदलने के लिए image का public URL डाल सकते हैं। Local QR के लिए assets/payment-qr.png replace करके वही path रखें।</p><button onclick="savePayment()">💾 SAVE PAYMENT SETTINGS</button><div id="qrPreview" class="mini"></div></section>
 
-<section id="products" class="card hide"><h2>📦 Products & Plans</h2><p class="muted">हर product में जितने plans चाहिए उतने add करें। Price server पर verify होगा।</p>
+<section id="products" class="card hide"><h2>📦 Products & Plans</h2><p class="muted">हर product में plans, video और APK link भी manage कर सकते हैं। Price server पर verify होगा।</p>
 <div id="productsList"></div>
-<hr style="border-color:#303044"><h3>➕ New Product</h3><div class="grid"><input id="newName" placeholder="Product name"><input id="newDesc" placeholder="Description"><input id="newImage" placeholder="Image URL"><input id="newVideo" placeholder="🎬 Video URL (YouTube/MP4)"><input id="newApk" placeholder="📱 APK Download URL"><input id="newStock" type="number" placeholder="Stock (optional)"></div><div id="newPlans"></div><button class="gray" onclick="addNewPlanRow('newPlans')">+ ADD PLAN</button><button onclick="addProduct()">CREATE PRODUCT</button></section>
+<hr style="border-color:#303044"><h3>➕ New Product</h3><div class="grid"><input id="newName" placeholder="Product name"><input id="newDesc" placeholder="Description"><input id="newImage" placeholder="Image URL"><input id="newVideo" placeholder="Video URL (optional)"><input id="newApk" placeholder="APK URL (optional)"><input id="newStock" type="number" placeholder="Stock (optional)"></div><div id="newPlans"></div><button class="gray" onclick="addNewPlanRow('newPlans')">+ ADD PLAN</button><button onclick="addProduct()">CREATE PRODUCT</button></section>
 
 <section id="keys" class="card hide"><h2>🔑 Files / Keys</h2><p class="muted">Purchase के बाद matching unused key/file user को दिया जाएगा। Key को plain text में रखना जरूरी हो तो रखें; private files के लिए protected storage बेहतर है।</p>
 <div class="grid"><select id="keyProduct" onchange="renderKeyPlans()"></select><select id="keyPlanId"><option value="">Any plan</option></select><input id="keyValue" placeholder="Key / license text"><input id="keyFile" placeholder="File download URL (optional)"></div><button onclick="addKey()">➕ ADD KEY / FILE</button><div id="keysList"></div></section>
@@ -45,7 +45,7 @@ h1,h2,h3{margin-top:0}@media(max-width:700px){.grid,.three,.four{grid-template-c
 let token=sessionStorage.getItem("ashok_admin_token")||"",data={};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
-const API_BASE = (window.ASHOK_API_BASE || window.location.origin).replace(/\\/$/,"");
+const API_BASE = (window.ASHOK_API_BASE || "").replace(/\/$/,"");
 async function api(body){
   const r=await fetch(API_BASE+"/api/auth",{
     method:"POST",
@@ -56,7 +56,7 @@ async function api(body){
   let j={};try{j=await r.json()}catch{}
   return{r,j};
 }
-async function login(){token=$("token").value.trim();if(!token)return;$("loginMsg").textContent="Checking…";let x=await api({action:"admin",adminToken:token});if(!x.r.ok){$("loginMsg").textContent=x.j.error||"Login failed";return}sessionStorage.setItem("ashok_admin_token",token);data=x.j;startAutoRefresh();$("login").classList.add("hide");$("app").classList.remove("hide");render();tab("dashboard")}
+async function login(){token=$("token").value.trim();if(!token)return;$("loginMsg").textContent="Checking…";let x=await api({action:"admin",adminToken:token});if(!x.r.ok){$("loginMsg").textContent=x.j.error||"Login failed";return}sessionStorage.setItem("ashok_admin_token",token);data=x.j;$("login").classList.add("hide");$("app").classList.remove("hide");render();tab("dashboard")}
 function logout(){sessionStorage.removeItem("ashok_admin_token");location.reload()}
 function tab(id){document.querySelectorAll("#app>section").forEach(s=>s.classList.add("hide"));$(id).classList.remove("hide")}
 function notify(x){$("msg").textContent=x}
@@ -90,7 +90,7 @@ function renderKeyPlans(){
 }
 function productEditor(p,i){
  const plans=Array.isArray(p.plans)&&p.plans.length?p.plans:[{id:"default",name:"Standard",price:Number(p.price||0)}];
- return `<div class="item"><div class="grid"><input id="pn_${i}" value="${esc(p.name)}"><input id="pd_${i}" value="${esc(p.description||"")}"><input id="pi_${i}" value="${esc(p.image||"")}" placeholder="Image URL"><input id="pv_${i}" value="${esc(p.videoUrl||"")}" placeholder="🎬 Video URL (YouTube/MP4)"><input id="pa_${i}" value="${esc(p.apkUrl||"")}" placeholder="📱 APK Download URL"><input id="ps_${i}" type="number" value="${Number(p.stock||0)}" placeholder="Stock (optional)"></div><h3>Plans</h3><div id="plans_${i}">${plans.map((pl,j)=>`<div class="plan"><div class="grid"><input id="pln_${i}_${j}" value="${esc(pl.name)}" placeholder="Plan name"><input id="plp_${i}_${j}" type="number" value="${Number(pl.price||0)}" placeholder="Price"><input id="pli_${i}_${j}" value="${esc(pl.id||"p"+j)}" placeholder="Plan ID"><button class="danger" onclick="removePlan(${i},${j})">REMOVE</button></div></div>`).join("")}</div><button class="gray" onclick="addPlanRow(${i})">+ ADD PLAN</button> <button onclick="saveProduct(${i})">💾 SAVE PRODUCT</button> <button class="danger" onclick="deleteProduct(${i})">DELETE PRODUCT</button></div>`;
+ return `<div class="item"><div class="grid"><input id="pn_${i}" value="${esc(p.name)}"><input id="pd_${i}" value="${esc(p.description||"")}"><input id="pi_${i}" value="${esc(p.image||"")}"><input id="pv_${i}" value="${esc(p.videoUrl||"")}" placeholder="Video URL (optional)"><input id="pa_${i}" value="${esc(p.apkUrl||"")}" placeholder="APK URL (optional)"><input id="ps_${i}" type="number" value="${Number(p.stock||0)}"></div><h3>Plans</h3><div id="plans_${i}">${plans.map((pl,j)=>`<div class="plan"><div class="grid"><input id="pln_${i}_${j}" value="${esc(pl.name)}" placeholder="Plan name"><input id="plp_${i}_${j}" type="number" value="${Number(pl.price||0)}" placeholder="Price"><input id="pli_${i}_${j}" value="${esc(pl.id||"p"+j)}" placeholder="Plan ID"><button class="danger" onclick="removePlan(${i},${j})">REMOVE</button></div></div>`).join("")}</div><button class="gray" onclick="addPlanRow(${i})">+ ADD PLAN</button> <button onclick="saveProduct(${i})">💾 SAVE PRODUCT</button> <button class="danger" onclick="deleteProduct(${i})">DELETE PRODUCT</button></div>`;
 }
 function planRowsFrom(i){let arr=[];document.querySelectorAll("#plans_"+i+" .plan").forEach((row,j)=>{let ins=row.querySelectorAll("input"),name=ins[0]?.value.trim(),price=Number(ins[1]?.value),id=ins[2]?.value.trim()||("plan"+j);if(name&&price>0)arr.push({id,name,price})});return arr}
 function addPlanRow(i){let c=$("plans_"+i),j=c.querySelectorAll(".plan").length;c.insertAdjacentHTML("beforeend",`<div class="plan"><div class="grid"><input id="pln_${i}_${j}" placeholder="Plan name"><input id="plp_${i}_${j}" type="number" placeholder="Price"><input id="pli_${i}_${j}" value="plan${j}" placeholder="Plan ID"><button class="danger" onclick="this.closest('.plan').remove()">REMOVE</button></div></div>`)}
@@ -117,15 +117,7 @@ async function verify(id,status){let x=await api({action:"adminVerifyPayment",ad
 async function adjust(id){let amount=Number($("adj_"+id).value);if(!Number.isFinite(amount))return;if(amount<0 && Math.abs(amount)>Number((data.users.find(u=>u.id===id)||{}).balance||0))return notify("Balance se zyada minus nahi kar sakte.");let x=await api({action:"adminAdjustBalance",adminToken:token,userId:id,amount});if(!x.r.ok)return notify(x.j.error||"Adjust failed");await refresh()}
 async function createPromo(){let x=await api({action:"adminPromo",adminToken:token,code:val("promoCode"),amount:Number($("promoAmount").value),maxUses:Number($("promoUses").value)||1,expiresAt:$("promoExpiry").value?new Date($("promoExpiry").value).toISOString():null});if(!x.r.ok)return notify(x.j.error||"Promo failed");await refresh()}
 async function togglePromo(id,active){let x=await api({action:"adminTogglePromo",adminToken:token,promoId:id,active});if(!x.r.ok)return notify(x.j.error||"Failed");await refresh()}
-async function refresh(){let x=await api({action:"admin",adminToken:token});if(x.r.ok){data=x.j;render();notify("✅ Saved / refreshed")}}
-let refreshTimer=null;
-function startAutoRefresh(){
-  if(refreshTimer) clearInterval(refreshTimer);
-  refreshTimer=setInterval(async()=>{
-    if(document.visibilityState!=="visible" || !token) return;
-    const x=await api({action:"admin",adminToken:token});
-    if(x.r.ok){data=x.j;render();notify("🔄 Live data refreshed • "+new Date().toLocaleTimeString("en-IN"))}
-  },10000);
-}
-if(token){$("token").value=token;login();startAutoRefresh()}
+async function refresh(silent=false){let x=await api({action:"admin",adminToken:token});if(x.r.ok){data=x.j;render();if(!silent)notify("✅ Saved / refreshed")}}
+setInterval(()=>{if(token&&!document.getElementById("app").classList.contains("hide"))refresh(true)},5000);
+if(token){$("token").value=token;login()}
 </script></body></html>

@@ -16,7 +16,7 @@ const defaultProducts = [
   ["⚡ PRIME HOOK APKMOD",80],["⚙️ RAPID CORE ROOT",85],["🔇 SILENT CHEAT NON ROOT",90],["🔇 SILENT CHEAT ROOT",90]
 ].map(([name,basePrice])=>{
   const mult=[["1 Day",1],["7 Days",320/85],["15 Days",600/85],["30 Days",940/85]];
-  return {id:crypto.randomUUID(),name,description:"Premium digital product",image:"",videoUrl:"",apkUrl:"",stock:0,
+  return {id:crypto.randomUUID(),name,description:"Premium digital product",image:"",stock:0,
     plans:mult.map(([n,m],i)=>({id:"p"+i+"-"+name.replace(/\\W+/g,"").slice(0,8),name:n,price:Math.max(5,Math.round(basePrice*m/5)*5)})),
     price:basePrice};
 });
