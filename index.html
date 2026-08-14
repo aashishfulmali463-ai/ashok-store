@@ -637,15 +637,58 @@
         }
 
 </style>
-</head>
-<body>
+
+<style id="ashok-account-css">
+#ashokAccount{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;display:none;overflow:auto;padding:18px}
+#ashokAccount .box{max-width:760px;margin:30px auto;background:#11111e;border:1px solid #333;border-radius:20px;padding:20px;color:#fff}
+#ashokAccount input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#090910;color:#fff;margin:6px 0;box-sizing:border-box}
+.ashok-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ashok-stat{background:#19192a;border-radius:14px;padding:14px;text-align:center}.ashok-stat b{display:block;font-size:22px;color:#a78bfa}
+.ashok-list{background:#0b0b13;border-radius:12px;padding:10px;margin:8px 0}.ashok-ok{color:#6ee7b7}.ashok-pending{color:#fbbf24}
+@media(max-width:600px){.ashok-row{grid-template-columns:1fr}}
+
+<style id="ashok-profile-extra">
+.ashok-balance-card{background:linear-gradient(135deg,#211044,#151522);border:1px solid #6337d8;border-radius:16px;padding:18px;margin:12px 0}
+.ashok-buy-btn{width:100%;margin-top:10px}
+.ashok-error{color:#fca5a5;background:#3a1118;border:1px solid #7f1d1d;padding:12px;border-radius:12px}
+.ashok-success{color:#6ee7b7;background:#06281f;border:1px solid #065f46;padding:12px;border-radius:12px}
+</style>
+</style>
+
+<style id="ashok-full-admin-ui">
+#ashokDelivery{margin-top:12px;background:#062e25;border:1px solid #10b981;border-radius:14px;padding:14px;display:none}
+#ashokDelivery a{color:#a7f3d0;word-break:break-all}
+.dynamic-plan-hint{color:#9ca3af;font-size:13px;margin:8px 0}
+.balance-buy{margin-top:10px}
+.add-balance-btn{width:100%;margin-top:10px}
+#addBalanceModal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:10001;display:none;overflow:auto;padding:18px}
+#addBalanceModal .box{max-width:560px;margin:40px auto;background:#11111e;border:1px solid #3b2a68;border-radius:20px;padding:20px;color:#fff}
+#addBalanceModal input{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#090910;color:#fff;box-sizing:border-box;margin:8px 0}
+.balance-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:600px){.balance-apps{grid-template-columns:1fr}}
+.balance-app-btn{border:1px solid #39394f;border-radius:14px;padding:14px;background:#171726;color:#fff;font-size:16px;cursor:pointer}
+</style>
+<style id="ashok-enhancements">
+#ashokToast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);z-index:9999;max-width:min(92vw,520px);padding:14px 18px;border-radius:16px;background:rgba(17,17,30,.96);border:1px solid rgba(124,58,237,.7);box-shadow:0 12px 40px rgba(0,0,0,.45);color:#fff;font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:.25s}
+#ashokToast.show{opacity:1;transform:translate(-50%,0)}
+.product-media{position:relative;margin:-20px -18px 12px}
+.product-media img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px 20px 0 0;background:#090910}
+.product-media.placeholder{height:110px;background:linear-gradient(135deg,#15152a,#0b0b13);display:grid;place-items:center;color:#777}
+.product-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.product-tools a{flex:1;min-width:110px;text-align:center;padding:10px 8px;border-radius:11px;background:#19192a;border:1px solid #2a2a45;color:#fff;text-decoration:none;font-size:12px;font-weight:800}
+.stock.ok{color:#34d399}.stock.no{color:#fb7185}
+#ashokWelcome{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:rgba(4,4,10,.82);backdrop-filter:blur(8px)}
+#ashokWelcome .welcome-box{width:min(92vw,430px);padding:28px;border-radius:24px;background:#11111e;border:1px solid #343450;text-align:center;box-shadow:0 20px 70px #0008}
+#ashokWelcome h2{margin:0 0 8px}.welcome-box p{color:#aaa}.welcome-box button{border:0;border-radius:14px;padding:13px 20px;background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;font-weight:800}
+</style></head>
+<body><div id="ashokToast"></div>
+<div id="ashokWelcome" style="display:none"><div class="welcome-box"><div style="font-size:42px">👋</div><h2>Welcome to ASHOKFFPAINL SHOP</h2><p>Welcome voice चालू करने के लिए नीचे button दबाएँ.</p><button id="welcomeBtn">🔊 Welcome</button></div></div>
 
     <div class="bg"></div>
 
     <!-- ===== TOPBAR ===== -->
     <header class="topbar">
         <a class="logo" href="#">ASHOK <span>HACK</span></a>
-        <a class="telegram" id="telegramTop" href="https://t.me/ASHOKPAINL018" target="_blank" rel="noopener">💬 Telegram</a>
+        <button class="btn outline" type="button" onclick="openAccount()" style="width:auto;white-space:nowrap">👤 Profile</button><a class="telegram" id="telegramTop" href="https://t.me/ASHOKPAINL018" target="_blank" rel="noopener">💬 Telegram</a>
     </header>
 
     <!-- ===== HERO ===== -->
@@ -783,7 +826,7 @@
                     </label>
                     <button class="btn primary" type="submit">📲 Telegram पर Order भेजें</button>
                 </form>
-                <p class="tiny">⚠️ नोट: यह static website है। Payment अपने आप verify नहीं करता; UTR को admin manually verify कर सकता है।</p>
+                <p class="tiny">⚠️ Payment पहले Pending रहेगा। Admin Verify करने के बाद ही आपके Profile में Balance add होगा।</p>
                 <div id="orderConfirm" style="display:none; background:#064e3b; color:#6ee7b7; padding:14px; border-radius:14px; margin-top:14px; border:1px solid #10b981; text-align:center; font-weight:600;">
                     ✅ Order sent successfully! We'll confirm within 5 minutes on Telegram.
                 </div>
@@ -804,7 +847,7 @@
     <nav class="bottom-nav" aria-label="Quick navigation">
         <a href="#" class="active"><span>⌂</span><small>HOME</small></a>
         <a href="#support"><span>◯</span><small>SUPPORT</small></a>
-        <a href="#panels"><span>▦</span><small>PANELS</small></a>
+        <a href="#panels"><span>▦</span><small>PANELS</small></a><a href="javascript:openAccount()"><span>👤</span><small>PROFILE</small></a>
     </nav>
 
     <!-- ===== FOOTER ===== -->
@@ -889,9 +932,47 @@
                 `Selected: ${name} • ${plan} — ₹${Number(price).toLocaleString('en-IN')}`;
         }
 
-        function purchaseSelectedPlan() {
+        async function purchaseSelectedPlan() {
             if (!selectedPayment || !selectedPayment.name) return;
-            document.getElementById('payment').scrollIntoView({behavior:"smooth"});
+            const token = localStorage.getItem("ashok_user_token");
+            if (!token) {
+                openAccount();
+                setTimeout(() => {
+                    const m=document.getElementById("ashokAuthMsg");
+                    if(m) m.textContent="पहले Login/Register करें, फिर Balance से खरीदें।";
+                }, 50);
+                return;
+            }
+            // Resolve the real product/plan IDs from the same Netlify Blobs store
+            // used by Admin. The old page sent the display name as productId,
+            // which caused stock to appear unavailable even when Admin showed AVAILABLE.
+            let catalog={};
+            try {
+                const cr=await fetch("/api/store", {cache:"no-store"});
+                catalog=await cr.json();
+            } catch(e) {}
+            const product=(catalog.products||[]).find(p=>String(p.name)===String(selectedPayment.name));
+            if(!product){ alert("Product Admin Panel में नहीं मिला।"); return; }
+            const plans=Array.isArray(product.plans)&&product.plans.length?product.plans:[{id:"default",name:"Standard",price:Number(product.price||0)}];
+            const plan=plans.find(x=>String(x.name)===String(selectedPayment.plan)) || plans.find(x=>Number(x.price)===Number(selectedPayment.price));
+            if(!plan){ alert("Selected plan Admin Panel में नहीं मिला।"); return; }
+            const r = await fetch("/api/auth", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+                action:"purchase", token, productId:String(product.id), planId:String(plan.id), planName:String(plan.name), productName:`${product.name} (${plan.name})`, amount:Number(plan.price)
+            })});
+            let j={}; try{j=await r.json()}catch{}
+            if(r.status===402) {
+                openAccount();
+                setTimeout(()=>{const m=document.getElementById("ashokProfileMsg"); if(m)m.innerHTML=`<div class="ashok-error">❌ Balance कम है। Product के लिए ₹${Number(j.required||selectedPayment.price).toLocaleString("en-IN")} चाहिए। आपके पास ₹${Number(j.balance||0).toLocaleString("en-IN")} हैं। कृपया ₹${Number(j.need||0).toLocaleString("en-IN")} payment add करें।</div>`},50);
+                return;
+            }
+            if(r.status===409){ alert(j.message||"Is plan ki key/file abhi available nahi hai."); return; }
+            if(!r.ok){ alert(j.error||"Purchase failed"); return; }
+            openAccount();
+            setTimeout(()=>{
+                const d=j.delivery||{};
+                const delivered=(d.key||d.fileUrl)?`<br>🔑 Key: <b>${escapeHtml(d.key||"")}</b>${d.fileUrl?`<br>📥 File: <a href="${escapeHtml(d.fileUrl)}" target="_blank" rel="noopener">Open / Download</a>`:""}`:"";
+                const m=document.getElementById("ashokProfileMsg"); if(m)m.innerHTML=`<div class="ashok-success">✅ Purchase successful! ₹${Number(plan.price).toLocaleString("en-IN")} balance से minus हो गया। नया balance ₹${Number(j.balance).toLocaleString("en-IN")} है।${delivered}</div>`; loadProfile();
+            },50);
         }
 
         products.forEach((p, index) => {
@@ -923,15 +1004,15 @@
         }
 
         function paymentUri() {
-            const pa = 'nirmala.38@superyes';
-            const pn = 'Nirmala';
+            const pa = (livePaymentSettings&&livePaymentSettings.upiId)||'nirmala.38@superyes';
+            const pn = (livePaymentSettings&&livePaymentSettings.storeName)||'ASHOK STORE';
             const am = Number(selectedPayment.price || 99).toFixed(2);
             return `upi://pay?pa=${encodeURIComponent(pa)}&pn=${encodeURIComponent(pn)}&am=${am}&cu=INR`;
         }
 
         function payWithApp(app) {
-            const pa = 'nirmala.38@superyes';
-            const pn = 'Nirmala';
+            const pa = (livePaymentSettings&&livePaymentSettings.upiId)||'nirmala.38@superyes';
+            const pn = (livePaymentSettings&&livePaymentSettings.storeName)||'ASHOK STORE';
             const am = Number(selectedPayment.price || 99).toFixed(2);
             const base = `pa=${encodeURIComponent(pa)}&pn=${encodeURIComponent(pn)}&am=${am}&cu=INR`;
             const links = {
@@ -1001,7 +1082,258 @@
             // Optional: clear form
             // document.getElementById('orderForm').reset();
         }
+    
+        function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[c]));}
     </script>
 
+
+<div id="ashokAccount">
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h2 style="margin:0">👤 My Profile</h2><button class="btn outline" onclick="closeAccount()">✕</button>
+    </div>
+    <div id="ashokAuth">
+      <div class="ashok-row">
+        <div><h3>Login</h3><input id="loginUser" placeholder="Username"><input id="loginPass" type="password" placeholder="Password"><button class="btn primary" onclick="ashokLogin()">LOGIN</button></div>
+        <div><h3>Create Account</h3><input id="regUser" placeholder="Username"><input id="regPass" type="password" placeholder="Password (6+ chars)"><button class="btn success" onclick="ashokRegister()">REGISTER</button></div>
+      </div>
+      <p id="ashokAuthMsg" class="muted"></p>
+    </div>
+    <div id="ashokProfile" style="display:none">
+      <div class="ashok-row">
+        <div class="ashok-stat">Balance<b id="aBalance">₹0</b></div>
+        <div class="ashok-stat">Total Added<b id="aAdded">₹0</b></div>
+        <div class="ashok-stat">Total Used<b id="aUsed">₹0</b></div>
+        <div class="ashok-stat">Purchases<b id="aPurchases">0</b></div>
+      </div>
+      <hr style="border-color:#29293b;margin:18px 0">
+      <h3>💳 Add Balance</h3><div class="ashok-balance-card">Jitna balance add karna hai amount डालो। फिर GPay, PhonePe या Paytm से उसी amount का payment करो। Payment के बाद UTR डालकर verification के लिए भेजो। Admin verify करने के बाद Balance में amount जुड़ जाएगा।</div>
+      <button class="btn success add-balance-btn" onclick="openAddBalance()">➕ ADD BALANCE</button>
+      <h3>🎟️ Promo Code</h3>
+      <div class="ashok-row"><input id="aPromo" placeholder="Admin ka promo code"><button class="btn primary" onclick="ashokPromo()">APPLY PROMO</button></div>
+      <p id="ashokProfileMsg" class="muted"></p>
+      <h3>🧾 Payment History</h3><div id="aPayments"></div><div id="ashokDelivery"></div>
+      <h3>🛒 Purchase History</h3><div id="aOrders"></div>
+      <button class="btn outline" onclick="ashokLogout()">LOGOUT</button>
+    </div>
+  </div>
+</div>
+
+<div id="addBalanceModal">
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h2 style="margin:0">💳 Add Balance</h2><button class="btn outline" onclick="closeAddBalance()">✕</button>
+    </div>
+    <p class="muted">Amount डालो और नीचे अपना payment app चुनो। App में वही amount खुलेगा।</p>
+    <input id="addBalanceAmount" type="number" min="1" step="1" placeholder="कितना balance add करना है? ₹">
+    <div class="balance-apps">
+      <button class="balance-app-btn" type="button" onclick="startBalancePayment('gpay')">🟢 GPay</button>
+      <button class="balance-app-btn" type="button" onclick="startBalancePayment('phonepe')">🟣 PhonePe</button>
+      <button class="balance-app-btn" type="button" onclick="startBalancePayment('paytm')">🔵 Paytm</button>
+    </div>
+    <div id="balanceAfterPay" style="display:none;margin-top:16px">
+      <div class="ashok-balance-card">✅ Payment app खुल गया? Payment पूरा करने के बाद UTR / Transaction ID नीचे डालो।</div>
+      <input id="addBalanceUtr" placeholder="UTR / Transaction ID">
+      <input id="addBalanceNote" placeholder="Note (optional)">
+      <button class="btn success" onclick="submitAddBalance()">📤 VERIFY KE LIYE BHEJO</button>
+    </div>
+    <p id="addBalanceMsg" class="muted"></p>
+  </div>
+</div>
+
+<script id="ashok-account-js">
+const ASHOK_API="/api/auth";
+let ashokToken=localStorage.getItem("ashok_user_token")||"";
+const a$=id=>document.getElementById(id);
+const rupees=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+async function aapi(body){const r=await fetch(ASHOK_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch{};return {r,j}}
+function openAccount(){a$("ashokAccount").style.display="block"; if(ashokToken) loadProfile(); else {a$("ashokAuth").style.display="block";a$("ashokProfile").style.display="none"}}
+function closeAccount(){a$("ashokAccount").style.display="none"}
+async function ashokLogin(){const {r,j}=await aapi({action:"login",username:a$("loginUser").value,password:a$("loginPass").value});if(!r.ok){a$("ashokAuthMsg").textContent=j.error||"Login failed";return} ashokToken=j.token;localStorage.setItem("ashok_user_token",ashokToken);loadProfile()}
+async function ashokRegister(){const {r,j}=await aapi({action:"register",username:a$("regUser").value,password:a$("regPass").value});if(!r.ok){a$("ashokAuthMsg").textContent=j.error||"Registration failed";return} ashokToken=j.token;localStorage.setItem("ashok_user_token",ashokToken);loadProfile()}
+async function loadProfile(){const {r,j}=await aapi({action:"me",token:ashokToken});if(!r.ok){localStorage.removeItem("ashok_user_token");ashokToken="";a$("ashokAuth").style.display="block";a$("ashokProfile").style.display="none";return}
+ a$("ashokAuth").style.display="none";a$("ashokProfile").style.display="block";
+ a$("aBalance").textContent=rupees(j.user.balance);a$("aAdded").textContent=rupees(j.user.totalAdded);a$("aUsed").textContent=rupees(j.user.totalUsed);a$("aPurchases").textContent=(j.orders||[]).length;
+ a$("aPayments").innerHTML=(j.payments||[]).map(p=>`<div class="ashok-list">₹${Number(p.amount).toLocaleString("en-IN")} • ${p.status==="verified"?'<span class="ashok-ok">VERIFIED</span>':p.status==="rejected"?'<span>REJECTED</span>':'<span class="ashok-pending">PENDING</span>'}<br>UTR: ${escA(p.utr)}<br><small>${escA(p.createdAt)}</small></div>`).join("")||'<p class="muted">No payments yet.</p>';
+ a$("aOrders").innerHTML=(j.orders||[]).map(o=>`<div class="ashok-list">🛒 ${escA(o.productName||o.productId)} — ${rupees(o.amount)}<br><span class="ashok-ok">PAID</span> • ${escA(o.createdAt)}</div>`).join("")||'<p class="muted">No purchases yet.</p>';
+}
+let addBalanceAmount=0;
+let livePaymentSettings={upiId:"",storeName:"ASHOK STORE"};
+function openAddBalance(){
+  if(!ashokToken){openAccount();return;}
+  a$("addBalanceModal").style.display="block";
+  a$("addBalanceMsg").textContent="";
+  a$("balanceAfterPay").style.display="none";
+  a$("addBalanceUtr").value="";
+}
+function closeAddBalance(){a$("addBalanceModal").style.display="none";}
+function balancePaymentUri(amount, app){
+  const pa=livePaymentSettings.upiId||"";
+  const pn=livePaymentSettings.storeName||"ASHOK STORE";
+  const base=`pa=${encodeURIComponent(pa)}&pn=${encodeURIComponent(pn)}&am=${Number(amount).toFixed(2)}&cu=INR`;
+  const links={gpay:`tez://upi/pay?${base}`,phonepe:`phonepe://pay?${base}`,paytm:`paytmmp://pay?${base}`};
+  return links[app]||`upi://pay?${base}`;
+}
+function startBalancePayment(app){
+  const amount=Number(a$("addBalanceAmount").value);
+  if(!(amount>0)){a$("addBalanceMsg").textContent="पहले बताओ कितना balance add करना है।";return;}
+  if(!livePaymentSettings.upiId){a$("addBalanceMsg").textContent="Admin ने अभी UPI ID set नहीं की है।";return;}
+  addBalanceAmount=amount;
+  a$("balanceAfterPay").style.display="block";
+  a$("addBalanceMsg").textContent=`₹${amount.toLocaleString("en-IN")} का payment ${app.toUpperCase()} में खोला जा रहा है…`;
+  window.location.href=balancePaymentUri(amount,app);
+  setTimeout(()=>{a$("balanceAfterPay").style.display="block";},1200);
+}
+async function submitAddBalance(){
+  const amount=Number(a$("addBalanceAmount").value),utr=a$("addBalanceUtr").value.trim();
+  if(!(amount>0)||!utr){a$("addBalanceMsg").textContent="Amount और UTR दोनों डालो।";return;}
+  const {r,j}=await aapi({action:"submitPayment",token:ashokToken,amount,utr,note:a$("addBalanceNote").value});
+  a$("addBalanceMsg").textContent=r.ok?`✅ ₹${amount.toLocaleString("en-IN")} payment verification के लिए भेज दिया गया। Admin verify करने के बाद Balance में जुड़ जाएगा.`:(j.error||"Payment submit failed");
+  if(r.ok){a$("addBalanceUtr").value="";a$("addBalanceNote").value="";loadProfile();}
+}
+
+async function ashokSubmitPayment(){const amount=Number(a$("aPayAmount").value),utr=a$("aPayUtr").value.trim();if(!(amount>0)||!utr){a$("ashokProfileMsg").textContent="Amount aur UTR dono bharo.";return}const {r,j}=await aapi({action:"submitPayment",token:ashokToken,amount,utr,note:a$("aPayNote").value});a$("ashokProfileMsg").textContent=r.ok?"✅ Payment submitted. Admin verify karega, uske baad balance add hoga.":(j.error||"Payment failed");if(r.ok){a$("aPayAmount").value="";a$("aPayUtr").value="";loadProfile()}}
+async function ashokPromo(){const code=a$("aPromo").value.trim();if(!code)return;const {r,j}=await aapi({action:"applyPromo",token:ashokToken,code});a$("ashokProfileMsg").textContent=r.ok?`🎟️ ₹${j.amount} balance me add ho gaya. New balance ${rupees(j.balance)}.`:(j.error||"Promo failed");if(r.ok)loadProfile()}
+async function ashokLogout(){await aapi({action:"logout",token:ashokToken});localStorage.removeItem("ashok_user_token");ashokToken="";openAccount()}
+function escA(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+</script>
+
+<script id="ashok-live-store">
+let ASHOK_STORE_DATA=null;
+let liveSelected={productId:"",planId:"",name:"",plan:"",price:0};
+
+async function loadLiveStore(){
+  try{
+    const r=await fetch("/api/store",{cache:"no-store"});
+    const j=await r.json();
+    if(!r.ok) throw new Error(j.error||"Store load failed");
+    ASHOK_STORE_DATA=j;
+    const s=j.settings||{};
+    livePaymentSettings={upiId:String(s.upiId||""),storeName:String(s.storeName||"ASHOK STORE")};
+    if(s.storeName){document.title=s.storeName; const logo=document.querySelector(".logo"); if(logo) logo.innerHTML=escapeLive(s.storeName).replace(" "," <span>")+"</span>";}
+    setTextLive(".hero .badge",s.badgeText);
+    setTextLive(".hero h1",s.heroTitle);
+    setTextLive(".hero p",s.heroSubtitle);
+    const shop=document.querySelector(".hero a.btn"); if(shop&&s.shopButtonText) shop.textContent=s.shopButtonText;
+    const prodTitle=document.querySelector("#products .section-title h2"); if(prodTitle&&s.productsTitle)prodTitle.textContent=s.productsTitle;
+    const prodLabel=document.querySelector("#products .section-title small"); if(prodLabel&&s.productsLabel)prodLabel.textContent=s.productsLabel;
+    const panel=document.querySelector("#panels .panel-heading h2"); if(panel&&s.panelTitle)panel.textContent=s.panelTitle;
+    const panelSub=document.querySelector("#panels .panel-heading p"); if(panelSub&&s.panelSubtitle)panelSub.textContent=s.panelSubtitle;
+    const feats=document.querySelector("#panels .feature-panel");
+    if(feats&&Array.isArray(s.features))feats.innerHTML=s.features.map(x=>`<div class="feature-btn">⚡ <span>${escapeLive(x)}</span></div>`).join("");
+    const paySmall=document.querySelector("#payment .card > small"); if(paySmall&&s.paymentSmall)paySmall.textContent=s.paymentSmall;
+    const payTitle=document.querySelector("#payment .card > h2"); if(payTitle&&s.paymentTitle){payTitle.innerHTML=escapeLive(s.paymentTitle)+" <span id='paymentAmount'>"+(document.getElementById("paymentAmount")?.textContent||"99")+"</span>";}
+    const payText=document.querySelector("#payment .card > p.muted"); if(payText&&s.paymentText)payText.textContent=s.paymentText;
+    const ordSmall=document.querySelector(".order-card > small"); if(ordSmall&&s.orderSmall)ordSmall.textContent=s.orderSmall;
+    const ordTitle=document.querySelector(".order-card > h2"); if(ordTitle&&s.orderTitle)ordTitle.textContent=s.orderTitle;
+    const ordNote=document.querySelector(".order-card > .tiny"); if(ordNote&&s.orderNote)ordNote.textContent=s.orderNote;
+    const sup=document.querySelector("#support h2"); if(sup&&s.supportTitle)sup.textContent=s.supportTitle;
+    const supText=document.querySelector("#support p"); if(supText&&s.supportText)supText.textContent=s.supportText;
+    const supBtn=document.getElementById("telegramSupport"); if(supBtn&&s.supportButtonText)supBtn.textContent=s.supportButtonText;
+    const foot=document.querySelector("footer"); if(foot&&s.footerText)foot.innerHTML=`© <span id="year">${new Date().getFullYear()}</span> ${escapeLive(s.footerText)}`;
+    const tg=String(s.telegramSupport||s.telegramUsername||"").replace("@","");
+    if(tg){["telegramTop","telegramSupport"].forEach(id=>{const el=document.getElementById(id);if(el)el.href="https://t.me/"+tg;});}
+    const qr=document.getElementById("qrImage"); if(qr&&s.qrImage)qr.src=s.qrImage;
+    const upi=document.getElementById("upiText"); if(upi)upi.textContent="📱 UPI ID: "+(s.upiId||"");
+    renderLiveProducts(j.products||[]);
+    renderLivePlans();
+  }catch(e){console.warn("Live store settings unavailable:",e)}
+}
+function setTextLive(sel,val){const el=document.querySelector(sel);if(el&&val)el.textContent=val}
+function escapeLive(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function showAshokToast(message, type="info"){
+  const el=document.getElementById("ashokToast"); if(!el)return;
+  el.textContent=message; el.className="show";
+  if(type==="error") el.style.borderColor="#ef4444";
+  else if(type==="success") el.style.borderColor="#10b981";
+  else el.style.borderColor="rgba(124,58,237,.7)";
+  clearTimeout(window.__ashokToastTimer);
+  window.__ashokToastTimer=setTimeout(()=>el.className="",3200);
+}
+function renderLiveProducts(products){
+  const grid=document.getElementById("productGrid"); if(!grid)return;
+  grid.innerHTML="";
+  const select=document.getElementById("product"); if(select)select.innerHTML='<option value="">Select product...</option>';
+  products.forEach((p)=>{
+    const plans=Array.isArray(p.plans)&&p.plans.length?p.plans:[{id:"default",name:"Standard",price:Number(p.price||0)}];
+    const available=new Set(Array.isArray(p.availablePlans)?p.availablePlans.map(String):[]);
+    const anyAvailable=plans.some(x=>available.has(String(x.id)));
+    const card=document.createElement("article"); card.className="product-card";
+    const media=p.image?`<div class="product-media"><img src="${escapeLive(p.image)}" alt="${escapeLive(p.name)}" onerror="this.style.display='none'"></div>`:`<div class="product-media placeholder">📦 ASHOK STORE</div>`;
+    const tools=(p.videoUrl||p.apkUrl)?`<div class="product-tools">
+      ${p.videoUrl?`<a href="${escapeLive(p.videoUrl)}" target="_blank" rel="noopener">🎬 VIDEO</a>`:""}
+      ${p.apkUrl?`<a href="${escapeLive(p.apkUrl)}" target="_blank" rel="noopener">📱 APK</a>`:""}
+    </div>`:"";
+    card.innerHTML=`${media}<h3>${escapeLive(p.name)}</h3><div class="muted">${escapeLive(p.description||"")}</div>
+      <div class="price plan-preview">${plans.map(x=>`<span class="plan-preview-item">${escapeLive(x.name)}: ₹${Number(x.price).toLocaleString("en-IN")}</span>`).join("")}</div>
+      <div class="stock ${anyAvailable?"ok":"no"}">${anyAvailable?"🟢 Available":"🔴 Currently unavailable"}</div>
+      ${tools}<button class="btn primary">🛒 Choose Plan</button>`;
+    card.querySelector("button").onclick=()=>{
+      if(!anyAvailable){showAshokToast("😔 यह product अभी available नहीं है। Admin को stock/key add करना होगा.","error");return;}
+      showLivePlans(p);
+    };
+    grid.appendChild(card);
+    if(select){const o=document.createElement("option");o.value=p.id;o.textContent=`${p.name} — from ₹${plans[0].price}`;select.appendChild(o);}
+  });
+}
+function showLivePlans(p){
+  liveSelected={productId:p.id,planId:"",name:p.name,plan:"",price:0};
+  const name=document.getElementById("planProductName"); if(name)name.textContent=p.name;
+  const card=document.getElementById("dynamicPlanCard"); if(!card)return;
+  const plans=Array.isArray(p.plans)&&p.plans.length?p.plans:[{id:"default",name:"Standard",price:Number(p.price||0)}];
+  card.innerHTML=plans.map((x,i)=>`<div class="plan-option ${i===0?"selected":""}" data-plan="${escapeLive(x.id)}"><span>🔗 ${escapeLive(x.name)} — ₹${Number(x.price).toLocaleString("en-IN")}</span><span class="radio">${i===0?"◉":"○"}</span></div>`).join("");
+  [...card.querySelectorAll(".plan-option")].forEach((el,i)=>el.onclick=()=>selectLivePlan(p,plans[i],el));
+  selectLivePlan(p,plans[0],card.querySelector(".plan-option"));
+  document.getElementById("plans")?.scrollIntoView({behavior:"smooth"});
+}
+function selectLivePlan(p,plan,el){
+  document.querySelectorAll("#dynamicPlanCard .plan-option").forEach(x=>{x.classList.remove("selected");const r=x.querySelector(".radio");if(r)r.textContent="○"});
+  el?.classList.add("selected"); const rr=el?.querySelector(".radio");if(rr)rr.textContent="◉";
+  liveSelected={productId:p.id,planId:plan.id,name:p.name,plan:plan.name,price:Number(plan.price)};
+  const available = Array.isArray(p.availablePlans) && p.availablePlans.map(String).includes(String(plan.id));
+  if(!available) showAshokToast("😔 यह plan अभी available नहीं है।", "error");
+  const amt=document.getElementById("paymentAmount");if(amt)amt.textContent=Number(plan.price).toLocaleString("en-IN");
+  const sp=document.getElementById("selectedProduct");if(sp)sp.textContent=`Selected: ${p.name} • ${plan.name} — ₹${Number(plan.price).toLocaleString("en-IN")}`;
+  const sel=document.getElementById("product");if(sel)sel.value=p.id;
+}
+async function purchaseSelectedPlan(){
+  if(!liveSelected.productId){alert("पहले Product और Plan चुनें.");return}
+  const token=localStorage.getItem("ashok_user_token");
+  if(!token){openAccount();setTimeout(()=>{const m=document.getElementById("ashokAuthMsg");if(m)m.textContent="पहले Login/Register करें, फिर Balance से खरीदें।"},80);return}
+  const r=await fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"purchase",token,productId:liveSelected.productId,planId:liveSelected.planId})});
+  let j={};try{j=await r.json()}catch{}
+  if(r.status===402){openAccount();setTimeout(()=>{const m=document.getElementById("ashokProfileMsg");if(m)m.innerHTML=`❌ Balance कम है। इस Plan के लिए ₹${Number(j.required||liveSelected.price).toLocaleString("en-IN")} चाहिए। आपका Balance ₹${Number(j.balance||0).toLocaleString("en-IN")} है। कृपया ₹${Number(j.need||0).toLocaleString("en-IN")} payment add करें।`},80);return}
+  if(r.status===409){showAshokToast("😔 यह plan अभी available नहीं है। कृपया दूसरा plan चुनें या बाद में try करें.","error");return}
+  if(!r.ok){alert(j.error||"Purchase failed");return}
+  openAccount();
+  setTimeout(()=>{
+    const m=document.getElementById("ashokProfileMsg");
+    if(m)m.innerHTML=`✅ Purchase successful! ₹${Number(j.order.amount).toLocaleString("en-IN")} Balance से minus हुआ। नया Balance ₹${Number(j.balance).toLocaleString("en-IN")} है।`;
+    const d=document.getElementById("ashokDelivery");
+    if(d){const dl=j.delivery||{};d.style.display="block";d.innerHTML=`<b>📦 आपकी delivery</b><br>${escapeLive(dl.productName||"")} • ${escapeLive(dl.planName||"")}<br>${dl.key?`🔑 Key: <b>${escapeLive(dl.key)}</b>`:""}${dl.fileUrl?`<br>📥 <a href="${escapeLive(dl.fileUrl)}" target="_blank" rel="noopener">File Download</a>`:""}`;}
+    loadProfile();
+  },80);
+}
+function speakWelcome(){
+  try{
+    const text="Welcome to ASHOKFFPAINL SHOP";
+    if("speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.9;u.pitch=1;speechSynthesis.speak(u);}
+  }catch(e){}
+}
+window.addEventListener("load",()=>{
+  loadLiveStore();
+  setTimeout(()=>{
+    const box=document.getElementById("ashokWelcome"),btn=document.getElementById("welcomeBtn");
+    try{
+      if("speechSynthesis" in window){
+        speakWelcome();
+        // Some mobile browsers block autoplay audio; keep a small fallback button.
+        setTimeout(()=>{ if(speechSynthesis.speaking){ if(box)box.style.display="none"; } else if(box)box.style.display="grid"; },500);
+      } else if(box) box.style.display="grid";
+    }catch(e){if(box)box.style.display="grid";}
+    if(btn)btn.onclick=()=>{speakWelcome();if(box)box.style.display="none";};
+  },300);
+});
+</script>
 </body>
 </html>

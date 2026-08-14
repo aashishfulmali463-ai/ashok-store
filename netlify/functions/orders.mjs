@@ -2,30 +2,67 @@ import { getStore } from "@netlify/blobs";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+  "Access-Control-Allow-Headers": "Content-Type",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS"
 };
 
-const response=(statusCode,body)=>({statusCode,headers:{...cors,"Content-Type":"application/json"},body:JSON.stringify(body)});
-const isAdmin=(event)=>process.env.ADMIN_TOKEN && (event.headers.authorization||"").replace(/^Bearer\s+/i,"")===process.env.ADMIN_TOKEN;
+function out(status, body) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...cors, "Content-Type": "application/json" }
+  });
+}
 
-export default async (event)=>{
-  if(event.httpMethod==="OPTIONS") return {statusCode:204,headers:cors};
-  const store=getStore({name:"ashok-store",consistency:"strong"});
-  const data=(await store.get("data",{type:"json"}))||{settings:{},products:[],keys:[],orders:[]};
+function validToken(token) {
+  const expected = String(process.env.ADMIN_TOKEN || "").trim();
+  return Boolean(expected && typeof token === "string" && token.trim() === expected);
+}
 
-  if(event.httpMethod==="POST"){
-    let b; try{b=JSON.parse(event.body||"{}")}catch{return response(400,{error:"Invalid JSON"})}
-    const order={
-      id:crypto.randomUUID(), name:b.name||"", email:b.email||"",
-      productId:b.productId||"", utr:b.utr||"", status:"pending",
-      createdAt:new Date().toISOString()
-    };
-    data.orders.push(order);
-    await store.setJSON("data",data);
-    return response(200,{ok:true,orderId:order.id,status:"pending"});
+export default async (request) => {
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: cors });
   }
 
-  if(event.httpMethod==="GET" && isAdmin(event)) return response(200,{orders:data.orders});
-  return response(401,{error:"Unauthorized"});
+  try {
+    const store = getStore({ name: "ashok-store", consistency: "strong" });
+    const raw = await store.get("data", { type: "json" });
+    const data = raw && typeof raw === "object"
+      ? raw
+      : { settings: {}, products: [], keys: [], orders: [] };
+
+    data.orders = Array.isArray(data.orders) ? data.orders : [];
+
+    let body = {};
+    if (request.method === "POST") {
+      try { body = await request.json(); } catch {}
+    }
+
+    if (!validToken(body.token)) {
+      return out(401, { error: "Unauthorized" });
+    }
+
+    if (request.method === "GET") {
+      return out(200, { orders: data.orders });
+    }
+
+    if (request.method === "POST") {
+      const order = {
+        id: crypto.randomUUID(),
+        name: body.name || "",
+        email: body.email || "",
+        productId: body.productId || "",
+        utr: body.utr || "",
+        status: "pending",
+        createdAt: new Date().toISOString()
+      };
+      data.orders.push(order);
+      await store.setJSON("data", data);
+      return out(200, { ok: true, orderId: order.id, status: "pending" });
+    }
+
+    return out(405, { error: "Method Not Allowed" });
+  } catch (e) {
+    console.error(e);
+    return out(500, { error: "Server error", detail: String(e?.message || e) });
+  }
 };

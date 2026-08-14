@@ -1,30 +1,131 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Store Admin</title><style>
-body{font-family:system-ui;background:#0b0b12;color:#fff;margin:0;padding:20px}.wrap{max-width:900px;margin:auto}
-.card{background:#151522;border:1px solid #333;border-radius:16px;padding:18px;margin:14px 0}
-input,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #444;background:#0c0c13;color:#fff;box-sizing:border-box}
-button{background:#6d35ee;border:0;font-weight:700}.danger{background:#a83246}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.item{border-top:1px solid #333;padding:14px 0}.muted{color:#aaa}
-</style></head><body><div class="wrap">
-<div class="card" id="login"><h2>🔐 Store Admin</h2><input id="token" type="password" placeholder="ADMIN_TOKEN">
-<button onclick="start()">LOGIN</button><p id="msg" class="muted"></p></div>
-<div id="app" style="display:none">
-<div class="card"><h2>⚙️ Store Settings</h2><div class="row"><input id="storeName" placeholder="Store name"><input id="profileName" placeholder="Profile name"></div><button onclick="save()">SAVE</button></div>
-<div class="card"><h2>📦 Products</h2><p class="muted">Manage legitimate digital products only.</p><div id="products"></div>
-<h3>Add product</h3><div class="row"><input id="pn" placeholder="Name"><input id="pp" type="number" placeholder="Price"></div><input id="ps" type="number" placeholder="Stock"><button onclick="add()">ADD PRODUCT</button></div>
-<div class="card"><h2>🔑 Keys / Files</h2><div class="row"><input id="kp" placeholder="Product ID"><input id="kv" placeholder="Key"></div><input id="kf" placeholder="Secure file URL"><button onclick="key()">ADD KEY</button></div>
-<div class="card"><h2>📋 Orders</h2><div id="orders"></div></div>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASHOK STORE • Full Admin Panel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090910;color:#f5f5fa;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:16px}
+.wrap{max-width:1150px;margin:auto}.card{background:#151522;border:1px solid #2b2b40;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 8px 30px #0004}
+input,textarea,select,button{font:inherit;width:100%;padding:11px 12px;border-radius:10px;border:1px solid #3a3a52;background:#0c0c14;color:#fff;margin:5px 0}
+button{background:#7138ed;border:0;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.1)}.danger{background:#a83246}.ok{background:#087f5b}.gray{background:#29293b}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}.tabs button{width:auto;padding:9px 14px}.hide{display:none}.muted{color:#a5a5b3}.item{border-top:1px solid #303044;padding:14px 0}.status{background:#0d0d16;border-radius:10px;padding:10px;margin-top:8px;white-space:pre-wrap}.pill{background:#202034;border-radius:12px;padding:13px;text-align:center}.pill b{display:block;font-size:22px;color:#a78bfa}.plan{border:1px solid #303044;border-radius:12px;padding:10px;margin:7px 0}.mini{font-size:12px;color:#aaa}.danger-text{color:#fb7185}.green{color:#6ee7b7}.yellow{color:#fbbf24}
+h1,h2,h3{margin-top:0}@media(max-width:700px){.grid,.three,.four{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+<section class="card" id="login"><h1>🔐 ASHOK STORE ADMIN</h1><p class="muted">Netlify Environment Variable में रखा ADMIN_TOKEN डालें।</p><input id="token" type="password" placeholder="ADMIN_TOKEN"><button onclick="login()">LOGIN</button><div id="loginMsg" class="status"></div></section>
+
+<div id="app" class="hide">
+<section class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h1>⚙️ Full Admin Panel</h1><span class="muted">Website का content, payment, products, plans और delivery यहाँ से manage करें।</span></div><button class="gray" style="width:auto" onclick="logout()">LOGOUT</button></div><div id="msg" class="status"></div></section>
+
+<div class="tabs">
+<button onclick="tab('dashboard')">📊 Dashboard</button><button onclick="tab('content')">✏️ Website Text</button><button onclick="tab('payment')">💳 QR & Payment</button><button onclick="tab('products')">📦 Products & Plans</button><button onclick="tab('keys')">🔑 Files / Keys</button><button onclick="tab('users')">👤 Users</button><button onclick="tab('payments')">✅ Payments</button><button onclick="tab('promos')">🎟️ Promo</button><button onclick="tab('orders')">🧾 Orders</button>
+</div>
+
+<section id="dashboard" class="card"><h2>📊 Dashboard</h2><div class="grid four"><div class="pill">Users<b id="dUsers">0</b></div><div class="pill">Balance Added<b id="dAdded">₹0</b></div><div class="pill">Pending Payments<b id="dPending">0</b></div><div class="pill">Orders<b id="dOrders">0</b></div></div></section>
+
+<section id="content" class="card hide"><h2>✏️ Website Text</h2><p class="muted">यहाँ से homepage के मुख्य text बदलें। Save करने के बाद user site refresh करेगा।</p>
+<div class="grid"><input id="storeName" placeholder="Store name"><input id="profileName" placeholder="Admin/Profile name"><input id="badgeText" placeholder="Badge text"><input id="heroTitle" placeholder="Hero title"><input id="heroSubtitle" placeholder="Hero subtitle"><input id="shopButtonText" placeholder="Shop button text"><input id="productsLabel" placeholder="Products small label"><input id="productsTitle" placeholder="Products heading"><input id="panelTitle" placeholder="Panel heading"><input id="panelSubtitle" placeholder="Panel subtitle"><input id="supportTitle" placeholder="Support heading"><input id="supportText" placeholder="Support text"><input id="footerText" placeholder="Footer text"><input id="paymentSmall" placeholder="Payment small heading"><input id="paymentTitle" placeholder="Payment title"><input id="paymentText" placeholder="Payment text"><input id="orderSmall" placeholder="Order form small heading"><input id="orderTitle" placeholder="Order form title"><input id="orderNote" placeholder="Order note"><input id="supportButtonText" placeholder="Support button text"></div>
+<h3>Feature buttons (one per line)</h3><textarea id="features" rows="5" placeholder="⚡ MAIN ID SAFE&#10;⚡ FAST DELIVERY"></textarea><button onclick="saveContent()">💾 SAVE WEBSITE TEXT</button></section>
+
+<section id="payment" class="card hide"><h2>💳 QR & Payment</h2><div class="grid"><input id="upiId" placeholder="UPI ID e.g. name@upi"><input id="telegramUsername" placeholder="Telegram username e.g. ASHOKPAINL018"><input id="qrImage" placeholder="QR image URL or /assets/payment-qr.png"><input id="qrFile" type="file" accept="image/*"><input id="telegramSupport" placeholder="Support Telegram username"></div><p class="muted">QR बदलने के लिए image का public URL डाल सकते हैं। Local QR के लिए assets/payment-qr.png replace करके वही path रखें।</p><button onclick="savePayment()">💾 SAVE PAYMENT SETTINGS</button><div id="qrPreview" class="mini"></div></section>
+
+<section id="products" class="card hide"><h2>📦 Products & Plans</h2><p class="muted">हर product में जितने plans चाहिए उतने add करें। Price server पर verify होगा।</p>
+<div id="productsList"></div>
+<hr style="border-color:#303044"><h3>➕ New Product</h3><div class="grid"><input id="newName" placeholder="Product name"><input id="newDesc" placeholder="Description"><input id="newImage" placeholder="Image URL"><input id="newVideo" placeholder="🎬 Video URL (YouTube/MP4)"><input id="newApk" placeholder="📱 APK Download URL"><input id="newStock" type="number" placeholder="Stock (optional)"></div><div id="newPlans"></div><button class="gray" onclick="addNewPlanRow('newPlans')">+ ADD PLAN</button><button onclick="addProduct()">CREATE PRODUCT</button></section>
+
+<section id="keys" class="card hide"><h2>🔑 Files / Keys</h2><p class="muted">Purchase के बाद matching unused key/file user को दिया जाएगा। Key को plain text में रखना जरूरी हो तो रखें; private files के लिए protected storage बेहतर है।</p>
+<div class="grid"><select id="keyProduct" onchange="renderKeyPlans()"></select><select id="keyPlanId"><option value="">Any plan</option></select><input id="keyValue" placeholder="Key / license text"><input id="keyFile" placeholder="File download URL (optional)"></div><button onclick="addKey()">➕ ADD KEY / FILE</button><div id="keysList"></div></section>
+
+<section id="users" class="card hide"><h2>👤 Users</h2><div id="usersList"></div></section>
+<section id="payments" class="card hide"><h2>💳 Payment Verification</h2><div id="paymentsList"></div></section>
+<section id="promos" class="card hide"><h2>🎟️ Promo Codes</h2><div class="three grid"><input id="promoCode" placeholder="CODE"><input id="promoAmount" type="number" placeholder="Amount ₹"><input id="promoUses" type="number" value="1" placeholder="Max uses"></div><input id="promoExpiry" type="datetime-local"><button onclick="createPromo()">CREATE PROMO</button><div id="promoList"></div></section>
+<section id="orders" class="card hide"><h2>🧾 Orders / Delivery</h2><div id="ordersList"></div></section>
 </div></div>
+
 <script>
-let token="",data={settings:{},products:[]};
-const api=(path,opts={})=>fetch(path,{...opts,headers:{...(opts.headers||{}),Authorization:"Bearer "+token,"Content-Type":"application/json"}});
-async function start(){token=document.getElementById("token").value;let r=await api("/api/store");if(!r.ok){msg.textContent="Login failed";return}data=await r.json();login.style.display="none";app.style.display="block";render()}
-function render(){storeName.value=data.settings.storeName||"";profileName.value=data.settings.profileName||"";products.innerHTML=data.products.map((p,i)=>`<div class=item><b>${esc(p.name)}</b> — ₹${p.price} — Stock ${p.stock}<br><button onclick="edit(${i})">EDIT</button> <button class=danger onclick="del(${i})">DELETE</button></div>`).join("")}
-async function save(){data.settings={storeName:storeName.value,profileName:profileName.value};await api("/api/store",{method:"POST",body:JSON.stringify({action:"save",settings:data.settings,products:data.products})});alert("Saved")}
-function add(){data.products.push({id:crypto.randomUUID(),name:pn.value,price:Number(pp.value)||0,stock:Number(ps.value)||0});save().then(render)}
-function edit(i){let p=data.products[i];let n=prompt("Name",p.name);if(n===null)return;let pr=prompt("Price",p.price);if(pr===null)return;let s=prompt("Stock",p.stock);if(s===null)return;p.name=n;p.price=Number(pr)||0;p.stock=Number(s)||0;save().then(render)}
-function del(i){if(confirm("Delete product?")){data.products.splice(i,1);save().then(render)}}
-async function key(){await api("/api/store",{method:"POST",body:JSON.stringify({action:"addKey",productId:kp.value,key:kv.value,fileUrl:kf.value})});alert("Key added")}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let token=sessionStorage.getItem("ashok_admin_token")||"",data={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+const API_BASE = (window.ASHOK_API_BASE || window.location.origin).replace(/\\/$/,"");
+async function api(body){
+  const r=await fetch(API_BASE+"/api/auth",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(body),
+    cache:"no-store"
+  });
+  let j={};try{j=await r.json()}catch{}
+  return{r,j};
+}
+async function login(){token=$("token").value.trim();if(!token)return;$("loginMsg").textContent="Checking…";let x=await api({action:"admin",adminToken:token});if(!x.r.ok){$("loginMsg").textContent=x.j.error||"Login failed";return}sessionStorage.setItem("ashok_admin_token",token);data=x.j;startAutoRefresh();$("login").classList.add("hide");$("app").classList.remove("hide");render();tab("dashboard")}
+function logout(){sessionStorage.removeItem("ashok_admin_token");location.reload()}
+function tab(id){document.querySelectorAll("#app>section").forEach(s=>s.classList.add("hide"));$(id).classList.remove("hide")}
+function notify(x){$("msg").textContent=x}
+function val(id){return $(id).value.trim()}
+function fill(){
+ const s=data.settings||{};
+ ["storeName","profileName","badgeText","heroTitle","heroSubtitle","shopButtonText","productsLabel","productsTitle","panelTitle","panelSubtitle","supportTitle","supportText","footerText","paymentSmall","paymentTitle","paymentText","orderSmall","orderTitle","orderNote","supportButtonText","upiId","telegramUsername","telegramSupport","qrImage"].forEach(k=>{if($(k))$(k).value=s[k]||""});
+ $("features").value=(s.features||[]).join("\n");
+}
+function render(){
+ fill();
+ const users=data.users||[], pays=data.payments||[], orders=data.orders||[];
+ $("dUsers").textContent=users.length;$("dAdded").textContent="₹"+users.reduce((a,u)=>a+Number(u.totalAdded||0),0).toLocaleString("en-IN");$("dPending").textContent=pays.filter(p=>p.status==="pending").length;$("dOrders").textContent=orders.length;
+ $("usersList").innerHTML=users.map(u=>`<div class="item"><b>${esc(u.username)}</b> • Balance ₹${Number(u.balance||0).toLocaleString("en-IN")}<br><span class="mini">Added ₹${Number(u.totalAdded||0)} • Used ₹${Number(u.totalUsed||0)}</span><div class="grid"><input id="adj_${u.id}" type="number" placeholder="+100 or -100"><button onclick="adjust('${u.id}')">ADJUST BALANCE</button></div></div>`).join("")||"No users";
+ $("paymentsList").innerHTML=pays.map(p=>`<div class="item"><b>${esc(p.username)}</b> • ₹${Number(p.amount).toLocaleString("en-IN")} • <span class="${p.status==="verified"?"green":p.status==="pending"?"yellow":""}">${esc(p.status)}</span><br>UTR: ${esc(p.utr)}<br><span class="mini">${esc(p.createdAt)}</span>${p.status==="pending"?`<div class="grid"><button class="ok" onclick="verify('${p.id}','verified')">✅ VERIFY</button><button class="danger" onclick="verify('${p.id}','rejected')">❌ REJECT</button></div>`:""}</div>`).join("")||"No payments";
+ $("ordersList").innerHTML=orders.slice().reverse().map(o=>`<div class="item"><b>${esc(o.username)}</b> — ${esc(o.productName)} ${o.planName?"("+esc(o.planName)+")":""} — ₹${o.amount}<br><span class="green">${esc(o.deliveryStatus||"")}</span> • ${esc(o.createdAt)}<br>Key ID: ${esc(o.keyId||"")}</div>`).join("")||"No orders";
+ $("promoList").innerHTML=(data.promos||[]).map(p=>`<div class="item"><b>${esc(p.code)}</b> • ₹${p.amount} • ${p.usedBy?.length||0}/${p.maxUses} • ${p.active?"ACTIVE":"OFF"}<br><button class="gray" onclick="togglePromo('${p.id}',${!p.active})">${p.active?"DISABLE":"ENABLE"}</button></div>`).join("")||"No promos";
+ $("keyProduct").innerHTML=(data.products||[]).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
+ renderKeyPlans();
+ $("keysList").innerHTML=(data.keys||[]).slice().reverse().map(k=>{let p=(data.products||[]).find(x=>String(x.id)===String(k.productId));return `<div class="item"><b>${esc(p?.name||"Unknown")}</b> • ${esc(k.planId||"Any plan")} • ${k.used?'<span class="danger-text">USED</span>':'<span class="green">AVAILABLE</span>'}<br><span class="mini">${k.fileUrl?"File: "+esc(k.fileUrl):"Key: "+esc(k.key)}</span><button class="danger" onclick="deleteKey('${k.id}')">DELETE</button></div>`}).join("")||"No keys/files";
+ $("productsList").innerHTML=(data.products||[]).map((p,i)=>productEditor(p,i)).join("")||"<p>No products yet.</p>";
+}
+
+function renderKeyPlans(){
+ const p=(data.products||[]).find(x=>String(x.id)===String($("keyProduct")?.value));
+ const plans=Array.isArray(p?.plans)&&p.plans.length?p.plans:[{id:"default",name:"Standard",price:Number(p?.price||0)}];
+ const sel=$("keyPlanId"); if(!sel)return;
+ const current=sel.value;
+ sel.innerHTML='<option value="">Any plan</option>'+plans.map(pl=>`<option value="${esc(pl.id)}">${esc(pl.name)} — ₹${Number(pl.price||0).toLocaleString("en-IN")}</option>`).join("");
+ if(plans.some(pl=>String(pl.id)===String(current))) sel.value=current;
+}
+function productEditor(p,i){
+ const plans=Array.isArray(p.plans)&&p.plans.length?p.plans:[{id:"default",name:"Standard",price:Number(p.price||0)}];
+ return `<div class="item"><div class="grid"><input id="pn_${i}" value="${esc(p.name)}"><input id="pd_${i}" value="${esc(p.description||"")}"><input id="pi_${i}" value="${esc(p.image||"")}" placeholder="Image URL"><input id="pv_${i}" value="${esc(p.videoUrl||"")}" placeholder="🎬 Video URL (YouTube/MP4)"><input id="pa_${i}" value="${esc(p.apkUrl||"")}" placeholder="📱 APK Download URL"><input id="ps_${i}" type="number" value="${Number(p.stock||0)}" placeholder="Stock (optional)"></div><h3>Plans</h3><div id="plans_${i}">${plans.map((pl,j)=>`<div class="plan"><div class="grid"><input id="pln_${i}_${j}" value="${esc(pl.name)}" placeholder="Plan name"><input id="plp_${i}_${j}" type="number" value="${Number(pl.price||0)}" placeholder="Price"><input id="pli_${i}_${j}" value="${esc(pl.id||"p"+j)}" placeholder="Plan ID"><button class="danger" onclick="removePlan(${i},${j})">REMOVE</button></div></div>`).join("")}</div><button class="gray" onclick="addPlanRow(${i})">+ ADD PLAN</button> <button onclick="saveProduct(${i})">💾 SAVE PRODUCT</button> <button class="danger" onclick="deleteProduct(${i})">DELETE PRODUCT</button></div>`;
+}
+function planRowsFrom(i){let arr=[];document.querySelectorAll("#plans_"+i+" .plan").forEach((row,j)=>{let ins=row.querySelectorAll("input"),name=ins[0]?.value.trim(),price=Number(ins[1]?.value),id=ins[2]?.value.trim()||("plan"+j);if(name&&price>0)arr.push({id,name,price})});return arr}
+function addPlanRow(i){let c=$("plans_"+i),j=c.querySelectorAll(".plan").length;c.insertAdjacentHTML("beforeend",`<div class="plan"><div class="grid"><input id="pln_${i}_${j}" placeholder="Plan name"><input id="plp_${i}_${j}" type="number" placeholder="Price"><input id="pli_${i}_${j}" value="plan${j}" placeholder="Plan ID"><button class="danger" onclick="this.closest('.plan').remove()">REMOVE</button></div></div>`)}
+function removePlan(i,j){let el=$("plans_"+i).querySelectorAll(".plan")[j];if(el)el.remove()}
+function addNewPlanRow(){let c=$("newPlans"),j=c.querySelectorAll(".plan").length;c.insertAdjacentHTML("beforeend",`<div class="plan"><div class="grid"><input class="npn" placeholder="Plan name"><input class="npp" type="number" placeholder="Price"><input class="npi" value="plan${j}" placeholder="Plan ID"><button class="danger" onclick="this.closest('.plan').remove()">REMOVE</button></div></div>`)}
+async function saveAll(extra={}){let x=await api({action:"adminSave",adminToken:token,settings:data.settings,products:data.products,keys:data.keys,...extra});if(!x.r.ok){notify(x.j.error||"Save failed");return false}await refresh();return true}
+async function saveContent(){data.settings={...data.settings,storeName:val("storeName"),profileName:val("profileName"),badgeText:val("badgeText"),heroTitle:val("heroTitle"),heroSubtitle:val("heroSubtitle"),shopButtonText:val("shopButtonText"),productsLabel:val("productsLabel"),productsTitle:val("productsTitle"),panelTitle:val("panelTitle"),panelSubtitle:val("panelSubtitle"),supportTitle:val("supportTitle"),supportText:val("supportText"),footerText:val("footerText"),paymentSmall:val("paymentSmall"),paymentTitle:val("paymentTitle"),paymentText:val("paymentText"),orderSmall:val("orderSmall"),orderTitle:val("orderTitle"),orderNote:val("orderNote"),supportButtonText:val("supportButtonText"),features:$("features").value.split(/\n+/).map(x=>x.trim()).filter(Boolean)};await saveAll()}
+async function savePayment(){
+  let qr=val("qrImage");
+  const file=$("qrFile")?.files?.[0];
+  if(file){
+    if(file.size>2*1024*1024)return notify("QR image 2MB से छोटी रखें.");
+    qr=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
+  }
+  data.settings={...data.settings,upiId:val("upiId"),telegramUsername:val("telegramUsername").replace("@",""),telegramSupport:val("telegramSupport").replace("@",""),qrImage:qr};
+  await saveAll();
+}
+async function addProduct(){let name=val("newName");if(!name)return notify("Product name required");let plans=[...document.querySelectorAll("#newPlans .plan")].map(x=>({id:x.querySelector(".npi").value.trim(),name:x.querySelector(".npn").value.trim(),price:Number(x.querySelector(".npp").value)})).filter(x=>x.name&&x.price>0);data.products.push({id:crypto.randomUUID(),name,description:val("newDesc"),image:val("newImage"),videoUrl:val("newVideo"),apkUrl:val("newApk"),stock:Number($("newStock").value)||0,plans});$("newPlans").innerHTML="";await saveAll()}
+async function saveProduct(i){let p=data.products[i];p.name=val("pn_"+i);p.description=val("pd_"+i);p.image=val("pi_"+i);p.videoUrl=val("pv_"+i);p.apkUrl=val("pa_"+i);p.stock=Number($("ps_"+i).value)||0;p.plans=planRowsFrom(i);p.price=p.plans[0]?.price||0;await saveAll()}
+async function deleteProduct(i){if(!confirm("Delete this product?"))return;let id=data.products[i].id;let x=await api({action:"adminDeleteProduct",adminToken:token,productId:id});if(!x.r.ok)return notify(x.j.error||"Delete failed");await refresh()}
+async function addKey(){if(!val("keyValue")&&!val("keyFile"))return notify("Key या File URL में से कम से कम एक भरें.");let x=await api({action:"adminSave",adminToken:token,settings:data.settings,products:data.products,keys:[...(data.keys||[]),{id:crypto.randomUUID(),productId:$("keyProduct").value,planId:val("keyPlanId"),key:val("keyValue"),fileUrl:val("keyFile"),used:false,createdAt:new Date().toISOString()}]});if(!x.r.ok)return notify(x.j.error||"Add key failed");$("keyValue").value=$("keyFile").value="";await refresh()}
+async function deleteKey(id){if(!confirm("Delete key/file?"))return;let x=await api({action:"adminDeleteKey",adminToken:token,keyId:id});if(!x.r.ok)return notify(x.j.error||"Delete failed");await refresh()}
+async function verify(id,status){let x=await api({action:"adminVerifyPayment",adminToken:token,paymentId:id,status});if(!x.r.ok)return notify(x.j.error||"Verify failed");await refresh()}
+async function adjust(id){let amount=Number($("adj_"+id).value);if(!Number.isFinite(amount))return;if(amount<0 && Math.abs(amount)>Number((data.users.find(u=>u.id===id)||{}).balance||0))return notify("Balance se zyada minus nahi kar sakte.");let x=await api({action:"adminAdjustBalance",adminToken:token,userId:id,amount});if(!x.r.ok)return notify(x.j.error||"Adjust failed");await refresh()}
+async function createPromo(){let x=await api({action:"adminPromo",adminToken:token,code:val("promoCode"),amount:Number($("promoAmount").value),maxUses:Number($("promoUses").value)||1,expiresAt:$("promoExpiry").value?new Date($("promoExpiry").value).toISOString():null});if(!x.r.ok)return notify(x.j.error||"Promo failed");await refresh()}
+async function togglePromo(id,active){let x=await api({action:"adminTogglePromo",adminToken:token,promoId:id,active});if(!x.r.ok)return notify(x.j.error||"Failed");await refresh()}
+async function refresh(){let x=await api({action:"admin",adminToken:token});if(x.r.ok){data=x.j;render();notify("✅ Saved / refreshed")}}
+let refreshTimer=null;
+function startAutoRefresh(){
+  if(refreshTimer) clearInterval(refreshTimer);
+  refreshTimer=setInterval(async()=>{
+    if(document.visibilityState!=="visible" || !token) return;
+    const x=await api({action:"admin",adminToken:token});
+    if(x.r.ok){data=x.j;render();notify("🔄 Live data refreshed • "+new Date().toLocaleTimeString("en-IN"))}
+  },10000);
+}
+if(token){$("token").value=token;login();startAutoRefresh()}
 </script></body></html>
